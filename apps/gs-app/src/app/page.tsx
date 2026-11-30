@@ -13,6 +13,7 @@ import Hero from "./components/home/hero-beranda";
 import SolutionSection from "./components/home/solution-section";
 import RecentProjectSection from "./components/home/recent-project";
 import ContactCta from "./components/home/contact-cta";
+import MarketEcosystem from "./components/home/market-ecosystem";
 
 export const revalidate = 60; // revalidate this page every 60 seconds
 
@@ -110,6 +111,7 @@ export default async function Home() {
         overlayOpacity={0.1}
         align="left"
       />
+      <MarketEcosystem />
       <AboutSection
         data={data.about ? { ...data.about } : undefined}
       />
