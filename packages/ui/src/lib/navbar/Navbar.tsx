@@ -10,9 +10,11 @@ interface AppNavbarProps {
 }
 
 const menuItems = [
-  { label: 'Beranda', path: '/' },
+  { label: 'Home', path: '/' },
   { label: 'Layanan', path: '/layanan' },
-  { label: 'Struktur Organisasi', path: '/struktur-organisasi' },
+  { label: 'Portfolio/Project', path: '/portfolio-project' },
+  { label: 'Training Geometrika', path: '/training' },
+  { label: 'About Us', path: '/about-us' },
   { label: 'Kolaborasi', path: '/kolaborasi' },
 ];
 
