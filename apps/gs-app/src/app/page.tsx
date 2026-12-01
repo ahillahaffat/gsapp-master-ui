@@ -14,6 +14,7 @@ import SolutionSection from "./components/home/solution-section";
 import RecentProjectSection from "./components/home/recent-project";
 import ContactCta from "./components/home/contact-cta";
 import MarketEcosystem from "./components/home/market-ecosystem";
+import ExperienceMap from "./components/home/mind-mapping";
 
 export const revalidate = 60; // revalidate this page every 60 seconds
 
@@ -124,6 +125,7 @@ export default async function Home() {
         showcaseImage={data.recentProjectSection?.showcaseImage ? urlFor(data.recentProjectSection.showcaseImage).url() : undefined}
         projects={data.projects && data.projects.length > 0 ? data.projects : undefined}
       />
+      <ExperienceMap />
       <ContactCta />
       <BrandSection
         data={(data.brand?.clientsList?.length ?? 0) > 0 ? data.brand : undefined}
