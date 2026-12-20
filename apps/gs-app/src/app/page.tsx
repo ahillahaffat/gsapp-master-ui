@@ -16,6 +16,7 @@ import ContactCta from "./components/home/contact-cta";
 import MarketEcosystem from "./components/home/market-ecosystem";
 import ExperienceMap from "./components/home/mind-mapping";
 import TestimonialSection from "./components/home/testimonial-section";
+import CompanyProfileVideo from "./components/home/embeded-vidio";
 
 export const revalidate = 60; // revalidate this page every 60 seconds
 
@@ -114,9 +115,14 @@ export default async function Home() {
         align="left"
       />
       <MarketEcosystem />
-      <AboutSection
-        data={data.about ? { ...data.about } : undefined}
+      <CompanyProfileVideo
+        videoUrl="https://www.youtube.com/watch?v=rrUHZKlrxms"
+        title="Company Profile"
+        description="Kenali lebih dekat siapa kami dan apa yang kami kerjakan."
       />
+      {/* <AboutSection
+        data={data.about ? { ...data.about } : undefined}
+      /> */}
       <SolutionSection
         data={data.solution}
       />
