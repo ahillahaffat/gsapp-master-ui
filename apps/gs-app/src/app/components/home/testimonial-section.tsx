@@ -6,11 +6,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export interface TestimonialItem {
   id: string;
-  title: string;
-  description: string;
-  image: string;
-  href?: string;
-  ctaLabel?: string;
+  name: string;
+  role: string;
+  company: string;
+  review: string;
+  imageUrl: string;
 }
 
 export interface TestimonialSectionProps {
@@ -25,51 +25,57 @@ export interface TestimonialSectionProps {
 const DEFAULT_ITEMS: TestimonialItem[] = [
   {
     id: "1",
-    title: "Commercial",
-    description:
-      "Kembangkan kemitraan dan dorong pertumbuhan bisnis bersama tim yang dekat dengan pasar.",
-    image: "/images/geo1.jpg",
-    href: "#",
+    name: "Rina Wulandari",
+    role: "Product Manager",
+    company: "PT Nusantara Digital",
+    review:
+      "Dashboard selesai 2 minggu lebih cepat dari jadwal. Komunikasinya jelas dan revisi ditangani di hari yang sama.",
+    imageUrl: "https://i.pravatar.cc/400?img=47",
   },
   {
     id: "2",
-    title: "Marketing",
-    description:
-      "Bangun merek dan cerita yang menjangkau jutaan pelanggan di banyak kanal.",
-    image: "/images/geo1.jpg",
-    href: "#",
+    name: "Budi Santoso",
+    role: "Head of Operations",
+    company: "CV Maju Manufaktur",
+    review:
+      "Sistem monitoring produksi memangkas waktu pelaporan harian dari 3 jam jadi kurang dari 15 menit.",
+    imageUrl: "https://i.pravatar.cc/400?img=12",
   },
   {
     id: "3",
-    title: "Product Management",
-    description:
-      "Tentukan arah produk dari kebutuhan pengguna sampai peluncuran.",
-    image: "/images/geo1.jpg",
-    href: "#",
+    name: "Dewi Anggraini",
+    role: "Founder",
+    company: "Toko Kriya Online",
+    review:
+      "Toko online kami loadingnya jauh lebih ringan. Konversi naik sekitar 18% sejak redesign.",
+    imageUrl: "https://i.pravatar.cc/400?img=32",
   },
   {
     id: "4",
-    title: "Corporate Functions",
-    description:
-      "Dukung operasional perusahaan lewat legal, kebijakan, dan tata kelola.",
-    image: "/images/geo1.jpg",
-    href: "#",
+    name: "Agus Prasetyo",
+    role: "Kepala Bidang TI",
+    company: "Dinas Kominfo Kabupaten",
+    review:
+      "Temuan celah keamanan dilaporkan rapi dengan langkah perbaikan yang mudah diikuti tim kami.",
+    imageUrl: "https://i.pravatar.cc/400?img=15",
   },
   {
     id: "5",
-    title: "Creative",
-    description:
-      "Rancang visual dan pengalaman yang membuat produk mudah dikenali.",
-    image: "/images/geo1.jpg",
-    href: "#",
+    name: "Siti Nurhaliza",
+    role: "UX Lead",
+    company: "EduKita",
+    review:
+      "Desain antarmukanya konsisten dan siap dipakai developer. Handoff-nya hampir tanpa pertanyaan tambahan.",
+    imageUrl: "https://i.pravatar.cc/400?img=44",
   },
   {
     id: "6",
-    title: "Customer Care",
-    description:
-      "Jadi garda depan yang membantu pelanggan menyelesaikan kendala dengan cepat dan ramah.",
-    image: "/images/geo1.jpg",
-    href: "#",
+    name: "Fajar Ramadhan",
+    role: "CTO",
+    company: "Startup Logistik Jatim",
+    review:
+      "API Go-nya stabil dan terdokumentasi baik. Sudah berjalan 6 bulan tanpa downtime berarti.",
+    imageUrl: "https://i.pravatar.cc/400?img=68",
   },
 ];
 
@@ -103,34 +109,29 @@ const ArrowLeft = ({ className = "h-5 w-5" }: { className?: string }) => (
   </svg>
 );
 
-const InfoIcon = () => (
+const QuoteIcon = ({ className = "h-5 w-5" }: { className?: string }) => (
   <svg
     viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={1.8}
-    className="h-5 w-5"
+    fill="currentColor"
+    className={className}
     aria-hidden="true"
   >
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 11v5M12 8h.01" strokeLinecap="round" />
+    <path d="M10 7H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2a2 2 0 0 1-2 2v2a4 4 0 0 0 4-4V7zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2a2 2 0 0 1-2 2v2a4 4 0 0 0 4-4V7z" />
   </svg>
 );
 
 const DRAG_THRESHOLD = 6;
 
 export default function TestimonialSection({
-  title = "Get to Know Our Team",
-  subtitle = "Discover and apply for opportunities with us!",
+  title = "Apa Kata Mereka",
+  subtitle = "Cerita dari klien dan rekan kerja yang pernah bekerja sama dengan kami.",
   items,
   seeAllHref = "#",
-  seeAllLabel = "See all teams",
+  // seeAllLabel = "Lihat semua ulasan",
   className = "",
 }: TestimonialSectionProps) {
   const list = items && items.length > 0 ? items : DEFAULT_ITEMS;
 
-  // Default: semua kartu berupa gambar. Deskripsi muncul saat di-hover (mouse)
-  // atau di-tap (touch). Tidak ada kartu yang terbuka secara default.
   const [hovered, setHovered] = useState<number | null>(null);
   const [pinned, setPinned] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -169,7 +170,6 @@ export default function TestimonialSection({
     };
   }, [updateArrows]);
 
-  // Tap di luar kartu (touch) menutup kartu yang terbuka
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === "mouse") return;
@@ -180,7 +180,6 @@ export default function TestimonialSection({
     return () => document.removeEventListener("pointerdown", onDown);
   }, []);
 
-  // Drag-to-scroll untuk mouse (touch & trackpad sudah native)
   const onMouseDown = (e: React.MouseEvent<HTMLUListElement>) => {
     if (e.button !== 0) return;
     const t = trackRef.current;
@@ -210,7 +209,6 @@ export default function TestimonialSection({
       drag.current.down = false;
       if (drag.current.moved) {
         setIsDragging(false);
-        // biarkan onClickCapture membaca flag moved sebelum di-reset
         setTimeout(() => {
           drag.current.moved = false;
         }, 0);
@@ -243,11 +241,12 @@ export default function TestimonialSection({
           className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl"
         >
           {title}
-          <span className="block font-normal">{subtitle}</span>
+          <span className="mt-2 block text-xl font-normal sm:text-2xl lg:text-3xl">
+            {subtitle}
+          </span>
         </h2>
       </div>
 
-      {/* Track: bisa digeser dengan mouse drag, swipe, atau trackpad */}
       <ul
         ref={trackRef}
         onScroll={updateArrows}
@@ -287,31 +286,37 @@ export default function TestimonialSection({
                   setPinned((p) => (p === i ? null : p));
                 }
               }}
-              className={`relative h-[260px] shrink-0 snap-start overflow-hidden rounded-3xl transition-[width] duration-300 ease-out sm:h-[280px] lg:h-[300px] ${
+              className={`relative h-[300px] shrink-0 snap-start overflow-hidden rounded-3xl transition-[width] duration-300 ease-out sm:h-[320px] lg:h-[340px] ${
                 isActive
-                  ? "w-[78vw] sm:w-[320px] lg:w-[340px]"
-                  : "w-[60vw] sm:w-[230px] lg:w-[250px]"
+                  ? "w-[78vw] sm:w-[340px] lg:w-[380px]"
+                  : "w-[60vw] sm:w-[240px] lg:w-[260px]"
               }`}
             >
-              {/* Layer gambar: selalu tampil */}
               <Image
-                src={item.image}
-                alt={item.title}
+                src={item.imageUrl}
+                alt={item.name}
                 fill
-                sizes="(max-width: 640px) 78vw, 340px"
+                sizes="(max-width: 640px) 78vw, 380px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-transparent" />
-              <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-5 text-white">
-                <span className="text-lg font-semibold leading-snug drop-shadow">
-                  {item.title}
-                </span>
-                <span className="mt-0.5 shrink-0 opacity-90">
-                  <InfoIcon />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+
+              {/* Front: ikon kutipan + nama, jabatan, perusahaan */}
+              <div className="absolute inset-x-0 top-0 flex justify-end p-5 text-white">
+                <span className="opacity-90">
+                  <QuoteIcon />
                 </span>
               </div>
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <p className="text-lg font-semibold leading-snug drop-shadow">
+                  {item.name}
+                </p>
+                <p className="mt-0.5 text-sm leading-5 text-white/90 drop-shadow">
+                  {item.role}, {item.company}
+                </p>
+              </div>
 
-              {/* Layer deskripsi: hanya muncul saat hover/tap */}
+              {/* Back: ulasan */}
               <div
                 className={`absolute inset-0 flex flex-col justify-between bg-white/95 p-5 transition-opacity duration-300 ${
                   isActive ? "opacity-100" : "pointer-events-none opacity-0"
@@ -319,29 +324,25 @@ export default function TestimonialSection({
                 aria-hidden={!isActive}
               >
                 <div>
-                  <h3 className="text-lg font-bold text-blue-700">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-blue-700">
-                    {item.description}
+                  <QuoteIcon className="h-7 w-7 text-sky-300" />
+                  <p className="mt-2 line-clamp-6 text-sm leading-6 text-blue-700">
+                    {item.review}
                   </p>
                 </div>
-                <Link
-                  href={item.href ?? "#"}
-                  tabIndex={isActive ? 0 : -1}
-                  draggable={false}
-                  className="inline-flex w-fit items-center gap-2 rounded-full bg-sky-100 px-5 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                >
-                  {item.ctaLabel ?? "Explore Portfolio"}
-                  <ArrowRight />
-                </Link>
+                <div className="border-t border-sky-100 pt-3">
+                  <p className="text-base font-bold text-blue-700">
+                    {item.name}
+                  </p>
+                  <p className="text-sm text-blue-700/80">
+                    {item.role}, {item.company}
+                  </p>
+                </div>
               </div>
 
-              {/* Target fokus keyboard saat kartu belum terbuka */}
               {!isActive && (
                 <button
                   type="button"
-                  aria-label={`Lihat ${item.title}`}
+                  aria-label={`Lihat ulasan ${item.name}`}
                   onClick={() => setPinned(i)}
                   className="absolute inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
                 />
@@ -382,13 +383,13 @@ export default function TestimonialSection({
           </button>
         </div>
 
-        <Link
+        {/* <Link
           href={seeAllHref}
           className="inline-flex items-center gap-2 rounded-full bg-sky-100 px-5 py-3 text-sm font-semibold text-blue-700 transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-6 sm:py-4 sm:text-base"
         >
           {seeAllLabel}
           <ArrowRight />
-        </Link>
+        </Link> */}
       </div>
 
       <style jsx>{`

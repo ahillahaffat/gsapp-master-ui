@@ -11,14 +11,19 @@ const nextConfig = {
   nx: {},
   transpilePackages: ['@gs-app/ui'],
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'cdn.sanity.io',
-        pathname: '/images/**',
-      },
-    ],
-  },
+  remotePatterns: [
+    {
+      protocol: 'https',
+      hostname: "i.pravatar.cc"
+      // pathname: '/elementpath/media/**',
+    },
+    {
+      protocol: 'https',
+      hostname: 'cdn.sanity.io',
+      pathname: '/images/**',
+    },
+  ],
+},
   webpack: (config) => {
     // Add alias for @gs-app/ui to resolve to source files
     config.resolve.alias = {

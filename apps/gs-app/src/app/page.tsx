@@ -7,7 +7,7 @@ import {
   HomeClientSection,
   HomePartnerSection,
 } from "@/lib/sanity.queries";
-import AboutSection from "./components/home/about-section";
+// import AboutSection from "./components/home/about-section";
 import BrandSection from "./components/home/brand-section";
 import Hero from "./components/home/hero-beranda";
 import SolutionSection from "./components/home/solution-section";
@@ -135,7 +135,7 @@ export default async function Home() {
       <ExperienceMap />
       <TestimonialSection
         title="What They Said"
-        subtitle="Discover and apply for opportunities with us!"
+        subtitle="Discover how our solutions have made a real impact for users around the world."
         seeAllHref="/portfolio"
         // items={data.teams} // opsional, kalau kosong pakai data default
       />
