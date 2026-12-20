@@ -15,6 +15,7 @@ import RecentProjectSection from "./components/home/recent-project";
 import ContactCta from "./components/home/contact-cta";
 import MarketEcosystem from "./components/home/market-ecosystem";
 import ExperienceMap from "./components/home/mind-mapping";
+import TestimonialSection from "./components/home/testimonial-section";
 
 export const revalidate = 60; // revalidate this page every 60 seconds
 
@@ -126,6 +127,12 @@ export default async function Home() {
         projects={data.projects && data.projects.length > 0 ? data.projects : undefined}
       />
       <ExperienceMap />
+      <TestimonialSection
+        title="What They Said"
+        subtitle="Discover and apply for opportunities with us!"
+        seeAllHref="/portfolio"
+        // items={data.teams} // opsional, kalau kosong pakai data default
+      />
       <ContactCta />
       <BrandSection
         data={(data.brand?.clientsList?.length ?? 0) > 0 ? data.brand : undefined}
