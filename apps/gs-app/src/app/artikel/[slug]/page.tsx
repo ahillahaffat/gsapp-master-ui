@@ -78,7 +78,7 @@ const portableTextComponents = {
             </a>
         ),
         code: ({ children }: any) => (
-            <code className="bg-gray-100 px-1 py-0.5 rounded text-sm font-mono">
+            <code className="bg-gray-100 px-1 py-0.5 rounded text-sm">
                 {children}
             </code>
         ),

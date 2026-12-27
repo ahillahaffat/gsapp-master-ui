@@ -311,7 +311,7 @@ export default function ExperienceMap({
           })}
 
           {debug && picked && (
-            <div className="absolute bottom-2 left-2 rounded bg-black/80 px-2 py-1 font-mono text-xs text-white">
+            <div className="absolute bottom-2 left-2 rounded bg-black/80 px-2 py-1 text-xs text-white">
               {picked}
             </div>
           )}

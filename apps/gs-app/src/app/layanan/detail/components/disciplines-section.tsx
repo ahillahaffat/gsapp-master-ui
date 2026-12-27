@@ -21,7 +21,6 @@ function DisciplineList({ discipline, index }: DisciplineListProps) {
       <h3
         className="text-white mb-6"
         style={{
-          fontFamily: "'Nunito Sans', sans-serif",
           fontWeight: 800,
           fontSize: '24px',
           lineHeight: '32px',
@@ -35,7 +34,6 @@ function DisciplineList({ discipline, index }: DisciplineListProps) {
             key={itemIndex}
             className="text-white flex items-start"
             style={{
-              fontFamily: "'Nunito Sans', sans-serif",
               fontWeight: 600,
               fontSize: '18px',
               lineHeight: '28px',
@@ -73,7 +71,6 @@ export default function DisciplinesSectionWrapper({
             <h2
               className="text-white"
               style={{
-                fontFamily: "'Nunito Sans', sans-serif",
                 fontWeight: 800,
                 fontSize: 'clamp(40px, 5vw, 64px)',
                 lineHeight: '100%',

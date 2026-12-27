@@ -11,7 +11,6 @@ import {
 const NAVY  = "#032972";
 const DARK  = "#0d1b3e";
 const MUTED = "#6B7A99";
-const SERIF = "'Cormorant Garamond', serif";
 
 function BlueLine({ className = "" }: { className?: string }) {
   return (
@@ -65,7 +64,7 @@ const INIT: FormState = { name: "", email: "", company: "", subject: "", message
 
 function FieldLabel({ label, required }: { label: string; required?: boolean }) {
   return (
-    <p className="text-[10px] tracking-[0.3em] uppercase mb-2.5" style={{ color: NAVY, fontFamily: SERIF }}>
+    <p className="text-[10px] tracking-[0.3em] uppercase mb-2.5" style={{ color: NAVY }}>
       {label}{required && <span className="ml-0.5" style={{ color: NAVY }}>*</span>}
     </p>
   );
@@ -118,7 +117,7 @@ export default function KolaborasiPage() {
             animate={headingInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             className="text-[11px] tracking-[0.4em] uppercase mb-6"
-            style={{ color: NAVY, fontFamily: SERIF }}
+            style={{ color: NAVY }}
           >
             Collaboration
           </motion.p>
@@ -128,7 +127,6 @@ export default function KolaborasiPage() {
             animate={headingInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.1 }}
             style={{
-              fontFamily: SERIF,
               fontWeight: 300,
               fontSize: "clamp(40px, 7vw, 96px)",
               lineHeight: 1.0,
@@ -161,7 +159,7 @@ export default function KolaborasiPage() {
               animate={leftInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="leading-relaxed"
-              style={{ color: MUTED, fontFamily: SERIF, fontStyle: "italic", fontSize: 16 }}
+              style={{ color: MUTED, fontStyle: "italic", fontSize: 16 }}
             >
               Jika Anda memiliki pertanyaan seputar kerja sama atau ingin
               memulai kolaborasi, tim kami siap membantu Anda sebaik mungkin.
@@ -177,7 +175,7 @@ export default function KolaborasiPage() {
                   className="flex items-start gap-5"
                 >
                   <span
-                    className="text-[10px] font-mono mt-0.5 shrink-0 w-5"
+                    className="text-[10px] mt-0.5 shrink-0 w-5"
                     style={{ color: NAVY, opacity: 0.4 }}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -189,13 +187,13 @@ export default function KolaborasiPage() {
                       target={href.startsWith("http") ? "_blank" : undefined}
                       rel="noopener noreferrer"
                       className="leading-relaxed whitespace-pre-line transition-opacity hover:opacity-50"
-                      style={{ color: DARK, fontFamily: SERIF, fontSize: 15 }}
+                      style={{ color: DARK, fontSize: 15 }}
                     >
                       {text}
                     </a>
                   ) : (
                     <p className="leading-relaxed whitespace-pre-line"
-                      style={{ color: DARK, fontFamily: SERIF, fontSize: 15 }}>
+                      style={{ color: DARK, fontSize: 15 }}>
                       {text}
                     </p>
                   )}
@@ -208,7 +206,7 @@ export default function KolaborasiPage() {
             {/* Sosial */}
             <div>
               <p className="text-[10px] tracking-[0.35em] uppercase mb-5"
-                style={{ color: NAVY, fontFamily: SERIF }}>
+                style={{ color: NAVY }}>
                 Ikuti Kami
               </p>
               <div className="flex items-center gap-6">
@@ -241,25 +239,25 @@ export default function KolaborasiPage() {
                 />
                 <div>
                   <p className="text-[10px] tracking-[0.3em] uppercase mb-5"
-                    style={{ color: NAVY, fontFamily: SERIF }}>
+                    style={{ color: NAVY }}>
                     Terkirim
                   </p>
                   <h2 style={{
-                    fontFamily: SERIF, fontWeight: 300,
+                    fontWeight: 300,
                     fontSize: "clamp(28px, 4vw, 52px)",
                     color: DARK, lineHeight: 1.1,
                   }}>
                     Permintaan Anda<br />Telah Diterima
                   </h2>
                   <p className="mt-5 leading-relaxed"
-                    style={{ color: MUTED, fontFamily: SERIF, fontStyle: "italic", fontSize: 15 }}>
+                    style={{ color: MUTED, fontStyle: "italic", fontSize: 15 }}>
                     Tim kami akan menghubungi Anda dalam 1–2 hari kerja.
                   </p>
                 </div>
                 <button
                   onClick={() => { setSubmitted(false); setForm(INIT); }}
                   className="self-start text-[10px] tracking-[0.2em] uppercase transition-opacity hover:opacity-50"
-                  style={{ color: NAVY, fontFamily: SERIF }}
+                  style={{ color: NAVY }}
                 >
                   Kirim pesan lain →
                 </button>
@@ -327,11 +325,11 @@ export default function KolaborasiPage() {
                             onClick={() => { setForm((f) => ({ ...f, subject: s })); setDropOpen(false); }}
                             className="w-full text-left px-4 py-3 transition-colors hover:bg-neutral-50 border-b border-neutral-50 last:border-b-0 flex items-center gap-3"
                           >
-                            <span className="text-[10px] font-mono shrink-0"
+                            <span className="text-[10px] shrink-0"
                               style={{ color: NAVY, opacity: 0.4 }}>
                               {String(i + 1).padStart(2, "00")}
                             </span>
-                            <span style={{ color: form.subject === s ? NAVY : DARK, fontFamily: SERIF, fontSize: 14 }}>
+                            <span style={{ color: form.subject === s ? NAVY : DARK, fontSize: 14 }}>
                               {s}
                             </span>
                           </button>
@@ -358,13 +356,13 @@ export default function KolaborasiPage() {
 
                 <div className="flex items-center justify-between">
                   <p className="text-[10px] tracking-[0.15em] uppercase"
-                    style={{ color: MUTED, fontFamily: SERIF }}>
+                    style={{ color: MUTED }}>
                     Field bertanda * wajib diisi
                   </p>
                   <button type="submit"
                     className="group flex items-center gap-3 transition-opacity hover:opacity-50">
                     <span className="text-[11px] tracking-[0.25em] uppercase"
-                      style={{ color: DARK, fontFamily: SERIF }}>
+                      style={{ color: DARK }}>
                       Kirim Permintaan
                     </span>
                     <span

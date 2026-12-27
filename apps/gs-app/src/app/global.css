@@ -1,9 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght@17..18,400..700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-urbanist: 'Urbanist', ui-sans-serif, system-ui, sans-serif;
+  --font-google-sans: 'Google Sans', ui-sans-serif, system-ui, sans-serif;
   --color-primary: #003366;
   --color-primary-dark: #004080;
   --color-primary-light: #335c99;
@@ -17,7 +19,9 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  font-family: var(--font-urbanist);
+  font-family: var(--font-google-sans);
+  font-optical-sizing: auto;
+  font-variation-settings: 'GRAD' 0;
   line-height: 1.5;
   tab-size: 4;
   scroll-behavior: smooth;
@@ -50,8 +54,11 @@ a {
   color: inherit;
   text-decoration: inherit;
 }
+code,
+kbd,
+samp,
 pre {
-  font-family: var(--font-urbanist);
+  font-family: inherit;
 }
 svg {
   display: block;
@@ -63,9 +70,65 @@ pre {
   background-color: rgba(55, 65, 81, 1);
   border-radius: 0.25rem;
   color: rgba(229, 231, 235, 1);
-  font-family: var(--font-urbanist);
   overflow: scroll;
   padding: 0.5rem 0.75rem;
+}
+
+/* About Us hero */
+.about-hero {
+  position: relative;
+  height: calc(var(--hero-slide-count) * 100vh);
+  height: calc(var(--hero-slide-count) * 100svh);
+}
+
+.about-hero__viewport {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.about-hero__media,
+.about-hero__media-item,
+.about-hero__track {
+  position: absolute;
+  inset: 0;
+}
+
+.about-hero__media {
+  pointer-events: none;
+}
+
+.about-hero__media-item {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 333ms ease-in-out;
+}
+
+.about-hero__media-item--active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__media-item {
+    transition: none;
+  }
+}
+
+.about-hero__track {
+  will-change: transform;
+}
+
+.about-hero__slide {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  overflow: clip;
 }
 
 .scrollbar-hide::-webkit-scrollbar {
