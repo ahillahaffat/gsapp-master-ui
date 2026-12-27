@@ -18,7 +18,7 @@ export default function AboutSection({
   data = defaultAboutData,
 }: { data?: AboutSectionData }) {
   return (
-    <section className="w-full py-24 px-6 lg:px-12 font-[family-name:var(--font-montserrat)]">
+    <section className="w-full py-24 px-6 lg:px-12">
       <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-6 items-center">
         <motion.div
           initial={{ opacity: 0, y: 40 }}

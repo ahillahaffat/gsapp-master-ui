@@ -50,8 +50,8 @@ function MemberCard({ member, index }: { member: TeamMember; index: number }) {
     >
       {/* Index number */}
       <div
-        className="absolute -top-3 left-0 z-10 font-mono text-[11px] tracking-[0.2em]"
-        style={{ color: '#032972', fontFamily: "'Cormorant Garamond', serif" }}
+        className="absolute -top-3 left-0 z-10 text-[11px] tracking-[0.2em]"
+        style={{ color: '#032972' }}
       >
         {String(index + 1).padStart(2, '0')}
       </div>
@@ -84,7 +84,7 @@ function MemberCard({ member, index }: { member: TeamMember; index: number }) {
 
         <p
           className="text-[10px] tracking-[0.3em] uppercase mb-2"
-          style={{ color: '#032972', fontFamily: "'Cormorant Garamond', serif" }}
+          style={{ color: '#032972' }}
         >
           {member.role}
         </p>
@@ -92,7 +92,6 @@ function MemberCard({ member, index }: { member: TeamMember; index: number }) {
         <h3
           className="leading-tight"
           style={{
-            fontFamily: "'Cormorant Garamond', urbanist",
             fontWeight: 600,
             fontSize: 'clamp(18px, 2vw, 24px)',
             color: '#0d1b3e',
@@ -126,8 +125,6 @@ export default function MeetTheTeam({
           backgroundSize: '128px',
         }}
       />
-      <GoldLine />
-
       <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-16 py-20 sm:py-28 lg:py-36">
 
         <div ref={headerRef} className="mb-20 sm:mb-28">
@@ -136,7 +133,7 @@ export default function MeetTheTeam({
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             className="text-[11px] tracking-[0.4em] uppercase mb-6"
-            style={{ color: '#032972', fontFamily: "'Cormorant Garamond', serif" }}
+            style={{ color: '#032972' }}
           >
             Our People
           </motion.p>
@@ -147,8 +144,7 @@ export default function MeetTheTeam({
             transition={{ duration: 0.8, delay: 0.1 }}
             className="mb-8"
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontWeight: 300,
+              fontWeight: 700,
               fontSize: 'clamp(40px, 7vw, 96px)',
               lineHeight: '1.0',
               color: '#0d1b3e',
@@ -173,9 +169,7 @@ export default function MeetTheTeam({
             className="max-w-md text-sm leading-relaxed"
             style={{
               color: '#6B7A99',
-              fontFamily: "'Cormorant Garamond', serif",
               fontSize: '16px',
-              fontStyle: 'italic',
             }}
           >
             {subtitle}

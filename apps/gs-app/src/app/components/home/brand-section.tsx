@@ -152,7 +152,6 @@ function SectionTitle({ title }: SectionTitleProps) {
       viewport={{ once: true }}
       className="text-center font-black text-[#032972] leading-tight mb-4"
       style={{
-        fontFamily: "'Nunito Sans', sans-serif",
         fontSize: 'clamp(22px, 4vw, 40px)',
       }}
     >
@@ -170,7 +169,6 @@ function SectionDescription({ text }: SectionDescriptionProps) {
       viewport={{ once: true }}
       className="text-center text-[#032972] mx-auto max-w-[760px]"
       style={{
-        fontFamily: "'Nunito Sans', sans-serif",
         fontSize: 'clamp(13px, 2vw, 16px)',
         lineHeight: '1.75',
       }}

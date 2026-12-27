@@ -171,7 +171,6 @@ function MobileProjectCard({ project, index }: ProjectCardProps) {
           animate={{ color: isInView ? '#032972' : '#8CA2C0' }}
           transition={{ duration: 0.5 }}
           style={{
-            fontFamily: "'DM Sans', sans-serif",
             fontWeight: 700,
             fontSize: 'clamp(20px, 5vw, 26px)',
           }}
@@ -181,7 +180,6 @@ function MobileProjectCard({ project, index }: ProjectCardProps) {
         </motion.h3>
         <p
           style={{
-            fontFamily: "'Nunito Sans', sans-serif",
             color: '#8CA2C0',
             lineHeight: '1.6',
             fontSize: '14px',
@@ -225,11 +223,11 @@ function DesktopProjectCard({ project, index }: ProjectCardProps) {
               <motion.h3
                 animate={{ color: isInView ? '#032972' : '#8CA2C0' }}
                 transition={{ duration: 0.5 }}
-                style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: 'clamp(28px, 4vw, 48px)' }}
+                style={{ fontWeight: 700, fontSize: 'clamp(28px, 4vw, 48px)' }}
               >
                 {project.title}
               </motion.h3>
-              <p style={{ fontFamily: "'Nunito Sans', sans-serif", color: '#8CA2C0', lineHeight: '1.6' }}>
+              <p style={{ color: '#8CA2C0', lineHeight: '1.6' }}>
                 {project.description}
               </p>
             </div>
@@ -243,11 +241,11 @@ function DesktopProjectCard({ project, index }: ProjectCardProps) {
               <motion.h3
                 animate={{ color: isInView ? '#032972' : '#8CA2C0' }}
                 transition={{ duration: 0.5 }}
-                style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: 'clamp(28px, 4vw, 48px)' }}
+                style={{ fontWeight: 700, fontSize: 'clamp(28px, 4vw, 48px)' }}
               >
                 {project.title}
               </motion.h3>
-              <p style={{ fontFamily: "'Nunito Sans', sans-serif", color: '#8CA2C0', lineHeight: '1.6' }}>
+              <p style={{ color: '#8CA2C0', lineHeight: '1.6' }}>
                 {project.description}
               </p>
             </div>
@@ -275,7 +273,6 @@ function SectionTitle({ title }: SectionTitleProps) {
       viewport={{ once: true }}
       className="text-center mb-16 md:mb-24"
       style={{
-        fontFamily: "'Nunito Sans', sans-serif",
         fontWeight: 800,
         fontSize: 'clamp(32px, 5vw, 64px)',
         lineHeight: '1.2',
@@ -326,7 +323,6 @@ function ShowcaseCard({ image, text }: ShowcaseCardProps) {
             <p
               className="text-white text-justify"
               style={{
-                fontFamily: "'Nunito Sans', sans-serif",
                 fontSize: 'clamp(14px, 2vw, 18px)',
                 lineHeight: 'clamp(20px, 2.5vw, 25px)',
               }}

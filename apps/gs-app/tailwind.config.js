@@ -17,7 +17,11 @@ module.exports = {
     '../../packages/ui/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ['var(--font-google-sans)'],
+      },
+    },
   },
   plugins: [],
 };
