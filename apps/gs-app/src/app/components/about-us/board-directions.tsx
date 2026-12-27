@@ -125,8 +125,6 @@ export default function MeetTheTeam({
           backgroundSize: '128px',
         }}
       />
-      <GoldLine />
-
       <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-16 py-20 sm:py-28 lg:py-36">
 
         <div ref={headerRef} className="mb-20 sm:mb-28">

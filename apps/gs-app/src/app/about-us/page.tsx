@@ -4,7 +4,9 @@ import {
   TeamMemberSource,
 } from '../../lib/sanity.queries';
 import BoardDirections from '../components/about-us/board-directions';
+import IntegratedExpertise from '../components/about-us/expertise-section';
 import HeroAbout from '../components/about-us/hero-section';
+import WorkflowSection from '../components/about-us/workflow-section';
 
 export const revalidate = 60;
 
@@ -41,9 +43,11 @@ export default async function AboutUsPage() {
           },
         ]}
       />
-      <div id="team">
+      <IntegratedExpertise />
+      <WorkflowSection />
+      {/* <div id="team"> */}
         <BoardDirections members={members.length > 0 ? members : undefined} />
-      </div>
+      {/* </div> */}
     </>
   );
 }
