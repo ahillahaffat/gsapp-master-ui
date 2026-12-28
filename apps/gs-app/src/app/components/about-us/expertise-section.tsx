@@ -4,31 +4,49 @@ import { useState } from 'react';
 
 const HEXAGON = 'polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)';
 
-const items = [
+export interface ExpertiseItem {
+  name: string;
+  text: string;
+  image: string;
+}
+
+interface IntegratedExpertiseProps {
+  title?: string;
+  highlightedTitle?: string;
+  description?: string;
+  items?: ExpertiseItem[];
+}
+
+const defaultItems: ExpertiseItem[] = [
   {
     name: 'BIM',
     text: 'Integrasi model dan informasi infrastruktur ke dalam satu lingkungan kerja digital.',
     image: '/images/bim.webp',
-    position: { left: '0%', top: '0%' },
-    shift: '-8px, -6px',
   },
   {
     name: 'Geometry',
     text: 'Presisi bentuk, dimensi, dan ruang dalam perencanaan jalan serta infrastruktur.',
     image: '/images/geometry.webp',
-    position: { left: '25.5%', top: '44%' },
-    shift: '0px, 10px',
   },
   {
     name: 'Geomatika',
     text: 'Akuisisi dan pengolahan data spasial untuk menghasilkan informasi lokasi yang akurat.',
     image: '/images/geomatika.webp',
-    position: { left: '51%', top: '0%' },
-    shift: '8px, -6px',
   },
 ];
 
-export default function IntegratedExpertise() {
+const itemLayout = [
+  { position: { left: '0%', top: '0%' }, shift: '-8px, -6px' },
+  { position: { left: '25.5%', top: '44%' }, shift: '0px, 10px' },
+  { position: { left: '51%', top: '0%' }, shift: '8px, -6px' },
+];
+
+export default function IntegratedExpertise({
+  title = 'Integrated',
+  highlightedTitle = 'Expertise',
+  description = 'Tiga disiplin keahlian yang saling melengkapi untuk menghasilkan informasi teknis dan solusi pemodelan infrastruktur yang terintegrasi.',
+  items = defaultItems,
+}: IntegratedExpertiseProps) {
   const [active, setActive] = useState<string | null>(null);
 
   const handlers = (name: string) => ({
@@ -42,11 +60,10 @@ export default function IntegratedExpertise() {
     <section className="bg-white px-6 py-12 sm:py-16 lg:px-16">
       <div className="mx-auto max-w-[1200px]">
         <h2 className="text-4xl font-extrabold uppercase text-[#0d2a5e] lg:text-5xl">
-          Integrated <span className="text-[#1d6ff2]">Expertise</span>
+          {title} <span className="text-[#1d6ff2]">{highlightedTitle}</span>
         </h2>
         <p className="mt-3 text-base text-slate-600 sm:text-lg">
-          Tiga disiplin keahlian yang saling melengkapi untuk menghasilkan
-          informasi teknis dan solusi pemodelan infrastruktur yang terintegrasi.
+          {description}
         </p>
 
         <div className="mt-8 grid items-center gap-8 lg:grid-cols-2">
@@ -54,8 +71,9 @@ export default function IntegratedExpertise() {
             className="relative mx-auto aspect-square w-full max-w-md"
             aria-hidden="true"
           >
-            {items.map(({ name, image, position, shift }) => {
+            {items.map(({ name, image }, index) => {
               const isActive = active === name;
+              const { position, shift } = itemLayout[index] ?? itemLayout[0];
               return (
                 <div
                   key={name}

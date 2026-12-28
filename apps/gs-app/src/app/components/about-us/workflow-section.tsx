@@ -3,43 +3,67 @@
 import { Box, MapPin, Network, Spline, Target } from 'lucide-react';
 import { useState } from 'react';
 
-const tracks = [
+export type WorkflowIcon = 'box' | 'spline' | 'mapPin';
+
+export interface WorkflowTrack {
+  name: string;
+  color: string;
+  icon: WorkflowIcon;
+  text: string;
+}
+
+export interface WorkflowStage {
+  title: string;
+  shortLabel: string;
+  text: string;
+  image: string;
+}
+
+interface ConvergenceSectionProps {
+  title?: string;
+  description?: string;
+  tracks?: WorkflowTrack[];
+  stages?: WorkflowStage[];
+  resultLabel?: string;
+}
+
+const defaultTracks: WorkflowTrack[] = [
   {
     name: 'BIM',
     color: '#1d6ff2',
-    y: 80,
-    Icon: Box,
+    icon: 'box',
     text: 'Integrasi model dan informasi infrastruktur ke dalam satu lingkungan kerja digital.',
   },
   {
     name: 'Geometry',
     color: '#0d9488',
-    y: 180,
-    Icon: Spline,
+    icon: 'spline',
     text: 'Presisi bentuk, dimensi, dan ruang dalam perencanaan jalan serta infrastruktur.',
   },
   {
     name: 'Geomatika',
     color: '#ea580c',
-    y: 280,
-    Icon: MapPin,
+    icon: 'mapPin',
     text: 'Akuisisi dan pengolahan data spasial untuk menghasilkan informasi lokasi yang akurat.',
   },
 ];
 
-const stages: { title: string; text: string; image: string }[] = [
+const defaultStages: WorkflowStage[] = [
   {
     title: 'Data Acquisition',
+    shortLabel: 'Acquisition',
     text: 'Pengumpulan data lapangan dan informasi geospasial sesuai kebutuhan proyek.',
     image: '/images/geo1.jpg',
   },
   {
     title: 'Digital Modeling & Analysis',
+    shortLabel: 'Modeling',
     text: 'Pengolahan data menjadi model digital dan analisis teknis untuk mendukung perencanaan.',
     image: '/images/geo1.jpg',
   },
   {
     title: 'Integration & Coordination',
+    shortLabel: 'Integration',
     text: 'Integrasi hasil pekerjaan untuk mendukung keputusan desain dan koordinasi lintas disiplin.',
     image: '/images/geo1.jpg',
   },
@@ -48,11 +72,11 @@ const stages: { title: string; text: string; image: string }[] = [
 const path = (y: number) => `M110 ${y} H450 C600 ${y} 600 180 750 180 H900`;
 
 const nodes = [
-  ...tracks.flatMap((t, i) =>
+  ...[80, 180, 280].flatMap((y, i) =>
     [200, 450].map((x, stage) => ({
       id: `${i}-${stage}`,
       x,
-      y: t.y,
+      y,
       stage,
       track: i,
     }))
@@ -60,7 +84,16 @@ const nodes = [
   { id: 'merge', x: 750, y: 180, stage: 2, track: -1 },
 ];
 
-export default function ConvergenceSection() {
+const icons = { box: Box, spline: Spline, mapPin: MapPin };
+const trackY = [80, 180, 280];
+
+export default function ConvergenceSection({
+  title = 'Dari Data Menjadi Solusi',
+  description = 'Tiga tahap kerja yang kami jalankan, dari pengumpulan data lapangan hingga integrasi hasil untuk mendukung keputusan desain.',
+  tracks = defaultTracks,
+  stages = defaultStages,
+  resultLabel = 'Keputusan Desain',
+}: ConvergenceSectionProps) {
   const [active, setActive] = useState(nodes[0]);
   const stage = stages[active.stage];
   const track = tracks[active.track];
@@ -70,11 +103,10 @@ export default function ConvergenceSection() {
     <section className="bg-white px-6 py-12 [background-image:linear-gradient(to_bottom,#fff_0%,#c1daff_22%,#75a7f4_53%,#b5d2fc_78%,#fff_100%)] sm:py-16 lg:px-16">
       <div className="mx-auto max-w-[1200px]">
         <h2 className="w-fit bg-gradient-to-r from-[#0D2A5E] via-[#124AA8] to-[#155DCA] bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl lg:text-5xl">
-          Dari Data Menjadi Solusi
+          {title}
         </h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          Tiga tahap kerja yang kami jalankan, dari pengumpulan data lapangan
-          hingga integrasi hasil untuk mendukung keputusan desain.
+          {description}
         </p>
 
         <div className="mt-7 overflow-hidden rounded-2xl border border-[#DCE6F2] bg-white">
@@ -83,7 +115,8 @@ export default function ConvergenceSection() {
               viewBox="-16 32 1016 330"
               className="block w-full min-w-[660px]"
             >
-              {tracks.map(({ name, color, y }, i) => {
+              {tracks.map(({ name, color }, i) => {
+                const y = trackY[i];
                 const on = active.track === i || active.track === -1;
                 return (
                   <g
@@ -126,7 +159,8 @@ export default function ConvergenceSection() {
               {nodes.map((n) => {
                 const selected = active.id === n.id;
                 const color = tracks[n.track]?.color ?? '#0d2a5e';
-                const Icon = tracks[n.track]?.Icon ?? Network;
+                const trackIcon = tracks[n.track]?.icon;
+                const Icon = trackIcon ? icons[trackIcon] : Network;
                 const r = n.track === -1 ? 30 : 20;
                 return (
                   <g
@@ -178,7 +212,7 @@ export default function ConvergenceSection() {
                 fontWeight={700}
                 fill="#0d2a5e"
               >
-                Keputusan Desain
+                {resultLabel}
               </text>
 
               {[200, 450, 750].map((x, i) => (
@@ -191,7 +225,7 @@ export default function ConvergenceSection() {
                   fontWeight={700}
                   fill={active.stage === i ? '#0d2a5e' : '#94a3b8'}
                 >
-                  0{i + 1} {['Acquisition', 'Modeling', 'Integration'][i]}
+                  0{i + 1} {stages[i]?.shortLabel}
                 </text>
               ))}
             </svg>

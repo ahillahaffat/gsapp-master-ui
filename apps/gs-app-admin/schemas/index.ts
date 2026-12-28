@@ -11,6 +11,9 @@ import layananHeroSection from './layananHeroSection';
 import layananGeomatikaSection from './layananGeomatikaSection';
 import layananGeometrySection from './layananGeometrySection';
 
+// --- ABOUT US PAGE ---
+import aboutUsPage from './aboutUsPage';
+
 // --- COLLECTIONS ---
 import portfolioProject from './portfolioProject';
 import teamMember from './teamMember';
@@ -25,6 +28,7 @@ export const schemaTypes = [
     layananHeroSection,
     layananGeomatikaSection,
     layananGeometrySection,
+    aboutUsPage,
     portfolioProject,
     teamMember,
 ];
