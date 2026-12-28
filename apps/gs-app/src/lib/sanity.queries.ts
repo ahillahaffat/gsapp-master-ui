@@ -124,6 +124,108 @@ export interface TeamMemberSource {
   bio?: string;
 }
 
+// ─── About Us Page (Singleton) ────────────────────────────────────────────────
+
+export const aboutUsPageQuery = groq`
+  *[_type == "aboutUsPage"][0] {
+    hero {
+      slides[] {
+        _key,
+        title,
+        description,
+        cta,
+        mediaType,
+        image,
+        "videoUrl": video.asset->url
+      }
+    },
+    expertise {
+      title,
+      highlightedTitle,
+      description,
+      items[] {
+        _key,
+        name,
+        text,
+        image
+      }
+    },
+    workflow {
+      title,
+      description,
+      tracks[] {
+        _key,
+        name,
+        text,
+        color,
+        icon
+      },
+      stages[] {
+        _key,
+        title,
+        shortLabel,
+        text,
+        image
+      },
+      resultLabel
+    },
+    team {
+      eyebrow,
+      title,
+      subtitle
+    }
+  }
+`;
+
+export interface AboutUsPageSource {
+  hero?: {
+    slides?: Array<{
+      _key: string;
+      title?: string;
+      description?: string;
+      cta?: { label?: string; href?: string };
+      mediaType?: 'image' | 'video';
+      image?: SanityImage;
+      videoUrl?: string;
+    }>;
+  };
+  expertise?: {
+    title?: string;
+    highlightedTitle?: string;
+    description?: string;
+    items?: Array<{
+      _key: string;
+      name?: string;
+      text?: string;
+      image?: SanityImage;
+    }>;
+  };
+  workflow?: {
+    title?: string;
+    description?: string;
+    tracks?: Array<{
+      _key: string;
+      name?: string;
+      text?: string;
+      color?: string;
+      icon?: 'box' | 'spline' | 'mapPin';
+    }>;
+    stages?: Array<{
+      _key: string;
+      title?: string;
+      shortLabel?: string;
+      text?: string;
+      image?: SanityImage;
+    }>;
+    resultLabel?: string;
+  };
+  team?: {
+    eyebrow?: string;
+    title?: string;
+    subtitle?: string;
+  };
+}
+
 // ─── Company Profile Queries (Singletons) ─────────────────────────────────────
 
 export const companyInfoQuery = groq`

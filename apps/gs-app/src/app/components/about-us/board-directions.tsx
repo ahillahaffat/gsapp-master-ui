@@ -13,6 +13,7 @@ interface TeamMember {
 
 interface MeetTheTeamProps {
   members?: TeamMember[];
+  eyebrow?: string;
   title?: string;
   subtitle?: string;
 }
@@ -107,6 +108,7 @@ function MemberCard({ member, index }: { member: TeamMember; index: number }) {
 
 export default function MeetTheTeam({
   members = defaultMembers,
+  eyebrow = 'Our People',
   title = 'Meet The People',
   subtitle = 'The minds behind every precise measurement, every accurate map, and every successful project.',
 }: MeetTheTeamProps) {
@@ -135,7 +137,7 @@ export default function MeetTheTeam({
             className="text-[11px] tracking-[0.4em] uppercase mb-6"
             style={{ color: '#032972' }}
           >
-            Our People
+            {eyebrow}
           </motion.p>
 
           <motion.h2

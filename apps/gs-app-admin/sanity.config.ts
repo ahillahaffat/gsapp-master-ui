@@ -16,7 +16,8 @@ const singletonTypes = new Set([
   "homePartnerSection",
   "layananHeroSection",
   "layananGeomatikaSection",
-  "layananGeometrySection"
+  "layananGeometrySection",
+  "aboutUsPage"
 ])
 
 export default defineConfig({
@@ -88,6 +89,16 @@ export default defineConfig({
                       .id("layananGeometrySection")
                       .child(S.document().schemaType("layananGeometrySection").documentId("layananGeometrySection")),
                   ])
+              ),
+
+            // --- HALAMAN ABOUT US ---
+            S.listItem()
+              .title("Halaman About Us")
+              .id("aboutUsPage")
+              .child(
+                S.document()
+                  .schemaType("aboutUsPage")
+                  .documentId("aboutUsPage")
               ),
 
             // --- KOLEKSI DATA ---
