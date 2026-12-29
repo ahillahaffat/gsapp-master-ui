@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useRef } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 interface TeamMember {
   id: number;
@@ -19,92 +19,13 @@ interface MeetTheTeamProps {
 }
 
 const defaultMembers: TeamMember[] = [
-  { id: 1, name: 'John Doe',   role: 'Chief Executive Officer',     image: '/images/parker.jpg' },
-  { id: 2, name: 'John Doe',   role: 'Chief Technology Officer',    image: '/images/parker.jpg' },
-  { id: 3, name: 'John Doe',   role: 'Head of Geospatial',          image: '/images/parker.jpg' },
-  { id: 4, name: 'John Doe',   role: 'Lead Survey Engineer',        image: '/images/parker.jpg' },
-  { id: 5, name: 'John Doe',   role: 'BIM Specialist',              image: '/images/parker.jpg' },
-  { id: 6, name: 'John Doe',   role: 'Photogrammetry Expert',       image: '/images/parker.jpg' },
-];
-
-function GoldLine({ className = '' }: { className?: string }) {
-  return (
-    <div
-      className={`bg-gradient-to-r from-transparent via-[#032972] to-transparent h-[1px] ${className}`}
-    />
-  );
-}
-
-function MemberCard({ member, index }: { member: TeamMember; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
-
-  // const isEven = index % 2 === 0;
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: (index % 3) * 0.12, ease: [0.25, 0.1, 0.25, 1] }}
-      className="group relative flex flex-col"
-    >
-      {/* Index number */}
-      <div
-        className="absolute -top-3 left-0 z-10 text-[11px] tracking-[0.2em]"
-        style={{ color: '#032972' }}
-      >
-        {String(index + 1).padStart(2, '0')}
-      </div>
-
-      <div className="relative overflow-hidden" style={{ aspectRatio: '3/4' }}>
-        <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-[#032972] z-10 opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-        <div className="absolute top-0 right-0 w-6 h-6 border-t border-r border-[#032972] z-10 opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-        <div className="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-[#032972] z-10 opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-        <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-[#032972] z-10 opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-
-        <Image
-          src={member.image}
-          alt={member.name}
-          fill
-          className="object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105"
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d1b3e] via-[#0d1b3e]/10 to-transparent opacity-70 group-hover:opacity-40 transition-opacity duration-500 z-[1]" />
-
-        <motion.div
-          className="absolute inset-0 z-[2] opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-          style={{
-            background: 'linear-gradient(135deg, rgba(3,41,114,0.06) 0%, transparent 60%)',
-          }}
-        />
-      </div>
-
-      <div className="mt-4 px-1">
-        <GoldLine className="mb-4 opacity-40" />
-
-        <p
-          className="text-[10px] tracking-[0.3em] uppercase mb-2"
-          style={{ color: '#032972' }}
-        >
-          {member.role}
-        </p>
-
-        <h3
-          className="leading-tight"
-          style={{
-            fontWeight: 600,
-            fontSize: 'clamp(18px, 2vw, 24px)',
-            color: '#0d1b3e',
-            letterSpacing: '0.02em',
-          }}
-        >
-          {member.name}
-        </h3>
-      </div>
-    </motion.div>
-  );
-}
+  'Chief Executive Officer',
+  'Chief Technology Officer',
+  'Head of Geospatial',
+  'Lead Survey Engineer',
+  'BIM Specialist',
+  'Photogrammetry Expert',
+].map((role, i) => ({ id: i + 1, name: 'John Doe', role, image: '/images/parker.jpg' }));
 
 export default function MeetTheTeam({
   members = defaultMembers,
@@ -112,80 +33,85 @@ export default function MeetTheTeam({
   title = 'Meet The People',
   subtitle = 'The minds behind every precise measurement, every accurate map, and every successful project.',
 }: MeetTheTeamProps) {
-  const headerRef = useRef<HTMLDivElement>(null);
-  const headerInView = useInView(headerRef, { once: true });
+  const [activeId, setActiveId] = useState<number | null>(null);
 
   return (
-    <section
-      className="relative w-full overflow-hidden"
-      style={{ backgroundColor: '#ffffff' }}
-    >
-      <div
-        className="absolute inset-0 opacity-[0.015] pointer-events-none z-0"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E")`,
-          backgroundSize: '128px',
-        }}
-      />
-      <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-16 py-20 sm:py-28 lg:py-36">
-
-        <div ref={headerRef} className="mb-20 sm:mb-28">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={headerInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-[11px] tracking-[0.4em] uppercase mb-6"
-            style={{ color: '#032972' }}
-          >
-            {eyebrow}
-          </motion.p>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={headerInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="mb-8"
-            style={{
-              fontWeight: 700,
-              fontSize: 'clamp(40px, 7vw, 96px)',
-              lineHeight: '1.0',
-              color: '#0d1b3e',
-              letterSpacing: '-0.01em',
-            }}
-          >
+    <section className="w-full bg-white py-20 lg:py-28">
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
+        <motion.header
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <p className="mb-5 text-[11px] uppercase tracking-[0.4em] text-[#032972]">{eyebrow}</p>
+          <h2 className="text-[clamp(40px,7vw,96px)] font-bold leading-none tracking-[-0.01em] text-[#0d1b3e]">
             {title}
-          </motion.h2>
+          </h2>
+          <div className="my-8 h-px w-24 bg-[#032972]" />
+          <p className="max-w-md text-base leading-relaxed text-[#6B7A99]">{subtitle}</p>
+        </motion.header>
 
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={headerInView ? { scaleX: 1 } : {}}
-            transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-            className="origin-left h-[1px] w-24 mb-8"
-            style={{ backgroundColor: '#032972' }}
-          />
+        <ul
+          onMouseLeave={() => setActiveId(null)}
+          className="mt-14 flex h-[440px] gap-2.5 overflow-x-auto lg:mt-20 lg:h-[620px] lg:overflow-hidden"
+        >
+          {members.map((member) => {
+            const active = activeId === member.id;
 
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={headerInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="max-w-md text-sm leading-relaxed"
-            style={{
-              color: '#6B7A99',
-              fontSize: '16px',
-            }}
-          >
-            {subtitle}
-          </motion.p>
-        </div>
+            return (
+              <li
+                key={member.id}
+                className={`h-full shrink-0 transition-all duration-500 ease-out motion-reduce:transition-none lg:w-auto lg:min-w-0 lg:shrink lg:basis-0 ${
+                  active ? 'w-64 lg:grow-[3]' : 'w-24 lg:grow'
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-label={`${member.name}, ${member.role}`}
+                  onMouseEnter={() => setActiveId(member.id)}
+                  onFocus={() => setActiveId(member.id)}
+                  onBlur={() => setActiveId(null)}
+                  onClick={() => setActiveId(member.id)}
+                  className="relative isolate block h-full w-full overflow-hidden rounded-[44px] bg-[#c0d1ff] text-left outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#032972]"
+                >
+                  <Image
+                    src={member.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 480px, 256px"
+                    className={`object-cover object-top transition duration-500 ${
+                      active ? 'grayscale-0' : 'grayscale'
+                    }`}
+                  />
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-16 sm:gap-x-10 sm:gap-y-20">
-          {members.map((member, index) => (
-            <MemberCard key={member.id} member={member} index={index} />
-          ))}
-        </div>
+                  {/* Efek duotone biru, hilang saat aktif */}
+                  <span
+                    className={`absolute inset-0 bg-[#001a55] mix-blend-screen transition-opacity duration-500 ${
+                      active ? 'opacity-0' : 'opacity-100'
+                    }`}
+                  />
+                  <span
+                    className={`absolute inset-0 bg-[#c0d1ff] mix-blend-multiply transition-opacity duration-500 ${
+                      active ? 'opacity-0' : 'opacity-100'
+                    }`}
+                  />
+
+                  {/* Nama dan jabatan */}
+                  <span
+                    className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#001a55] to-transparent px-6 pb-7 pt-24 text-white transition-opacity duration-300 ${
+                      active ? 'opacity-100 delay-200' : 'opacity-0'
+                    }`}
+                  >
+                    <span className="block text-xl font-bold leading-tight">{member.name}</span>
+                    <span className="mt-1 block text-sm font-medium">{member.role}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-
-      <GoldLine />
     </section>
   );
 }
