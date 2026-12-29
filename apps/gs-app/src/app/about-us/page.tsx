@@ -6,12 +6,15 @@ import {
   TeamMemberSource,
 } from '../../lib/sanity.queries';
 import BoardDirections from '../components/about-us/board-directions';
+import ComproSection from '../components/about-us/compro-section';
+import CoreValues, { CoreValueContent } from '../components/about-us/core-values';
 import IntegratedExpertise, {
   ExpertiseItem,
 } from '../components/about-us/expertise-section';
 import HeroAbout, {
   HeroSlide,
 } from '../components/about-us/hero-section';
+import VisionMission from '../components/about-us/visi-misi';
 import WorkflowSection, {
   WorkflowStage,
   WorkflowTrack,
@@ -112,6 +115,12 @@ export default async function AboutUsPage() {
       ];
     }) ?? [];
 
+  const coreValues =
+    aboutUs?.coreValues?.values?.flatMap<CoreValueContent>((value) => {
+      if (!value.title || !value.text) return [];
+      return [{ title: value.title, text: value.text }];
+    }) ?? [];
+
   const members =
     teamMembers?.map((m, index) => ({
       id: index + 1,
@@ -140,10 +149,34 @@ export default async function AboutUsPage() {
         stages={workflowStages.length === 3 ? workflowStages : undefined}
         resultLabel={aboutUs?.workflow?.resultLabel}
       />
+      <CoreValues
+        eyebrow={aboutUs?.coreValues?.eyebrow}
+        title={aboutUs?.coreValues?.title}
+        description={aboutUs?.coreValues?.description}
+        values={coreValues.length === 4 ? coreValues : undefined}
+      />
+      <VisionMission
+        vision={aboutUs?.visionMission?.vision}
+        missions={aboutUs?.visionMission?.missions}
+      />
+      <ComproSection
+        title={aboutUs?.compro?.title}
+        description={aboutUs?.compro?.description}
+        downloadLabel={aboutUs?.compro?.downloadLabel}
+        previewLabel={aboutUs?.compro?.previewLabel}
+        previewTitle={aboutUs?.compro?.previewTitle}
+        image={
+          aboutUs?.compro?.image
+            ? urlFor(aboutUs.compro.image).width(1200).height(900).url()
+            : undefined
+        }
+        file={aboutUs?.compro?.fileUrl}
+        fileName={aboutUs?.compro?.fileName}
+      />
       <div id="team">
         <BoardDirections
           members={members.length > 0 ? members : undefined}
-          eyebrow={aboutUs?.team?.eyebrow}
+          // eyebrow={aboutUs?.team?.eyebrow}
           title={aboutUs?.team?.title}
           subtitle={aboutUs?.team?.subtitle}
         />

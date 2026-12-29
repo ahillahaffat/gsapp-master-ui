@@ -173,6 +173,30 @@ export const aboutUsPageQuery = groq`
       eyebrow,
       title,
       subtitle
+    },
+    visionMission {
+      vision,
+      missions
+    },
+    compro {
+      title,
+      description,
+      downloadLabel,
+      previewLabel,
+      previewTitle,
+      image,
+      "fileUrl": file.asset->url,
+      "fileName": file.asset->originalFilename
+    },
+    coreValues {
+      eyebrow,
+      title,
+      description,
+      values[] {
+        _key,
+        title,
+        text
+      }
     }
   }
 `;
@@ -223,6 +247,30 @@ export interface AboutUsPageSource {
     eyebrow?: string;
     title?: string;
     subtitle?: string;
+  };
+  visionMission?: {
+    vision?: string;
+    missions?: string[];
+  };
+  compro?: {
+    title?: string;
+    description?: string;
+    downloadLabel?: string;
+    previewLabel?: string;
+    previewTitle?: string;
+    image?: SanityImage;
+    fileUrl?: string;
+    fileName?: string;
+  };
+  coreValues?: {
+    eyebrow?: string;
+    title?: string;
+    description?: string;
+    values?: Array<{
+      _key: string;
+      title?: string;
+      text?: string;
+    }>;
   };
 }
 
