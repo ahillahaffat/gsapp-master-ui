@@ -5,6 +5,9 @@ import homeSolutionSection from './homeSolutionSection';
 import homeRecentProjectSection from './homeRecentProjectSection';
 import homeClientSection from './homeClientSection';
 import homePartnerSection from './homePartnerSection';
+import homeMarketEcosystem from './homeMarketEcosystem';
+import homeCompanyProfileVideo from './homeCompanyProfileVideo';
+import homeTestimonials from './homeTestimonials';
 
 // --- LAYANAN PAGE SECTIONS ---
 import layananHeroSection from './layananHeroSection';
@@ -25,6 +28,9 @@ export const schemaTypes = [
     homeRecentProjectSection,
     homeClientSection,
     homePartnerSection,
+    homeMarketEcosystem,
+    homeCompanyProfileVideo,
+    homeTestimonials,
     layananHeroSection,
     layananGeomatikaSection,
     layananGeometrySection,

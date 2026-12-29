@@ -326,6 +326,84 @@ export interface HomePartnerSection {
   partners?: { name?: string; logo?: SanityImage }[];
 }
 
+export const homeMarketEcosystemQuery = groq`
+  *[_type == "homeMarketEcosystem"][0] {
+    title,
+    description,
+    buttonLabel,
+    href,
+    items[] {
+      _key,
+      title,
+      description,
+      image,
+      icon
+    }
+  }
+`;
+
+export interface HomeMarketEcosystem {
+  title?: string;
+  description?: string;
+  buttonLabel?: string;
+  href?: string;
+  items?: Array<{
+    _key: string;
+    title?: string;
+    description?: string;
+    image?: SanityImage;
+    icon?: 'construction' | 'transport' | 'water' | 'land' | 'geo' | 'creative';
+  }>;
+}
+
+export const homeCompanyProfileVideoQuery = groq`
+  *[_type == "homeCompanyProfileVideo"][0] {
+    videoUrl,
+    title,
+    description,
+    poster
+  }
+`;
+
+export interface HomeCompanyProfileVideo {
+  videoUrl?: string;
+  title?: string;
+  description?: string;
+  poster?: SanityImage;
+}
+
+export const homeTestimonialsQuery = groq`
+  *[_type == "homeTestimonials"][0] {
+    title,
+    subtitle,
+    seeAllHref,
+    seeAllLabel,
+    items[] {
+      _key,
+      name,
+      role,
+      company,
+      review,
+      image
+    }
+  }
+`;
+
+export interface HomeTestimonials {
+  title?: string;
+  subtitle?: string;
+  seeAllHref?: string;
+  seeAllLabel?: string;
+  items?: Array<{
+    _key: string;
+    name?: string;
+    role?: string;
+    company?: string;
+    review?: string;
+    image?: SanityImage;
+  }>;
+}
+
 export interface LayananSection {
   _id: string;
   title?: string;

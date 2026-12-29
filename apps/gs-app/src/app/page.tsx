@@ -6,6 +6,12 @@ import {
   HomeRecentProjectSection,
   HomeClientSection,
   HomePartnerSection,
+  homeMarketEcosystemQuery,
+  HomeMarketEcosystem,
+  homeCompanyProfileVideoQuery,
+  HomeCompanyProfileVideo,
+  homeTestimonialsQuery,
+  HomeTestimonials,
 } from "@/lib/sanity.queries";
 // import AboutSection from "./components/home/about-section";
 import BrandSection from "./components/home/brand-section";
@@ -13,9 +19,9 @@ import Hero from "./components/home/hero-beranda";
 import SolutionSection from "./components/home/solution-section";
 import RecentProjectSection from "./components/home/recent-project";
 import ContactCta from "./components/home/contact-cta";
-import MarketEcosystem from "./components/home/market-ecosystem";
+import MarketEcosystem, { MarketItem } from "./components/home/market-ecosystem";
 import ExperienceMap from "./components/home/mind-mapping";
-import TestimonialSection from "./components/home/testimonial-section";
+import TestimonialSection, { TestimonialItem } from "./components/home/testimonial-section";
 import CompanyProfileVideo from "./components/home/embeded-vidio";
 
 export const revalidate = 60; // revalidate this page every 60 seconds
@@ -38,13 +44,26 @@ async function getHomePageData() {
     const clientQuery = `*[_type == "homeClientSection"][0]`;
     const partnerQuery = `*[_type == "homePartnerSection"][0]`;
 
-    const [heroRes, aboutRes, solutionRes, projectSectionRes, clientRes, partnerRes] = await Promise.all([
+    const [
+      heroRes,
+      aboutRes,
+      solutionRes,
+      projectSectionRes,
+      clientRes,
+      partnerRes,
+      marketRes,
+      companyProfileRes,
+      testimonialsRes,
+    ] = await Promise.all([
       client.fetch<HomeHeroSection>(heroQuery),
       client.fetch<HomeAboutSection>(aboutQuery),
       client.fetch<HomeSolutionSection>(solutionQuery),
       client.fetch<HomeRecentProjectSection>(projectSectionQuery),
       client.fetch<HomeClientSection>(clientQuery),
       client.fetch<HomePartnerSection>(partnerQuery),
+      client.fetch<HomeMarketEcosystem | null>(homeMarketEcosystemQuery),
+      client.fetch<HomeCompanyProfileVideo | null>(homeCompanyProfileVideoQuery),
+      client.fetch<HomeTestimonials | null>(homeTestimonialsQuery),
     ]);
 
     const recentProjects = projectSectionRes?.projects?.map((p, i) => ({
@@ -87,6 +106,28 @@ async function getHomePageData() {
       image: aboutRes.image ? urlFor(aboutRes.image).url() : undefined
     } : null;
 
+    const marketItems = marketRes?.items?.flatMap<MarketItem>((item) => {
+      if (!item.title || !item.description || !item.image) return [];
+      return [{
+        title: item.title,
+        description: item.description,
+        image: urlFor(item.image).width(500).height(500).url(),
+        iconName: item.icon,
+      }];
+    }) ?? [];
+
+    const testimonialItems = testimonialsRes?.items?.flatMap<TestimonialItem>((item, index) => {
+      if (!item.name || !item.role || !item.company || !item.review || !item.image) return [];
+      return [{
+        id: item._key || String(index + 1),
+        name: item.name,
+        role: item.role,
+        company: item.company,
+        review: item.review,
+        imageUrl: urlFor(item.image).width(800).height(800).url(),
+      }];
+    }) ?? [];
+
     return {
       hero: heroRes,
       about: mappedAboutRes,
@@ -94,10 +135,43 @@ async function getHomePageData() {
       recentProjectSection: projectSectionRes,
       projects: recentProjects,
       brand: brandData,
+      market: marketItems.length > 0 ? {
+        title: marketRes?.title,
+        description: marketRes?.description,
+        buttonLabel: marketRes?.buttonLabel,
+        href: marketRes?.href,
+        items: marketItems,
+      } : undefined,
+      companyProfile: {
+        videoUrl: companyProfileRes?.videoUrl || "https://www.youtube.com/watch?v=rrUHZKlrxms",
+        title: companyProfileRes?.title || "Company Profile",
+        description: companyProfileRes?.description || "Kenali lebih dekat siapa kami dan apa yang kami kerjakan.",
+        poster: companyProfileRes?.poster ? urlFor(companyProfileRes.poster).width(1600).height(900).url() : undefined,
+      },
+      testimonials: testimonialsRes ? {
+        title: testimonialsRes.title,
+        subtitle: testimonialsRes.subtitle,
+        seeAllHref: testimonialsRes.seeAllHref,
+        items: testimonialItems.length > 0 ? testimonialItems : undefined,
+      } : undefined,
     };
   } catch (error) {
     console.error("Failed to fetch home page data:", error);
-    return { hero: null, about: null, solution: undefined, recentProjectSection: null, projects: null, brand: undefined };
+    return {
+      hero: null,
+      about: null,
+      solution: undefined,
+      recentProjectSection: null,
+      projects: null,
+      brand: undefined,
+      market: undefined,
+      companyProfile: {
+        videoUrl: "https://www.youtube.com/watch?v=rrUHZKlrxms",
+        title: "Company Profile",
+        description: "Kenali lebih dekat siapa kami dan apa yang kami kerjakan.",
+      },
+      testimonials: undefined,
+    };
   }
 }
 
@@ -114,11 +188,9 @@ export default async function Home() {
         overlayOpacity={0.1}
         align="left"
       />
-      <MarketEcosystem />
+      <MarketEcosystem {...data.market} />
       <CompanyProfileVideo
-        videoUrl="https://www.youtube.com/watch?v=rrUHZKlrxms"
-        title="Company Profile"
-        description="Kenali lebih dekat siapa kami dan apa yang kami kerjakan."
+        {...data.companyProfile}
       />
       {/* <AboutSection
         data={data.about ? { ...data.about } : undefined}
@@ -134,10 +206,10 @@ export default async function Home() {
       />
       <ExperienceMap />
       <TestimonialSection
-        title="What They Said"
-        subtitle="Discover how our solutions have made a real impact for users around the world."
-        seeAllHref="/portfolio"
-        // items={data.teams} // opsional, kalau kosong pakai data default
+        title={data.testimonials?.title || "What They Said"}
+        subtitle={data.testimonials?.subtitle || "Discover how our solutions have made a real impact for users around the world."}
+        seeAllHref={data.testimonials?.seeAllHref || "/portfolio"}
+        items={data.testimonials?.items}
       />
       <ContactCta />
       <BrandSection

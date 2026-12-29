@@ -7,6 +7,7 @@ export type MarketItem = {
   description: string;
   image: string;
   icon?: ReactNode;
+  iconName?: keyof typeof icons;
 };
 
 type MarketEcosystemProps = {
@@ -173,6 +174,11 @@ export default function MarketEcosystem({
                 {item.icon && (
                   <span className="absolute -left-9 top-0 flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#1d6ff2] shadow-sm">
                     {item.icon}
+                  </span>
+                )}
+                {!item.icon && item.iconName && (
+                  <span className="absolute -left-9 top-0 flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#1d6ff2] shadow-sm">
+                    {icons[item.iconName]}
                   </span>
                 )}
                 <h3 className="text-[15px] font-bold leading-tight text-[#0a1f6b]">

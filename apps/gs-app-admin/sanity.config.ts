@@ -14,6 +14,9 @@ const singletonTypes = new Set([
   "homeRecentProjectSection",
   "homeClientSection",
   "homePartnerSection",
+  "homeMarketEcosystem",
+  "homeCompanyProfileVideo",
+  "homeTestimonials",
   "layananHeroSection",
   "layananGeomatikaSection",
   "layananGeometrySection",
@@ -65,6 +68,18 @@ export default defineConfig({
                       .title("Partner Section")
                       .id("homePartnerSection")
                       .child(S.document().schemaType("homePartnerSection").documentId("homePartnerSection")),
+                    S.listItem()
+                      .title("Market Ecosystem")
+                      .id("homeMarketEcosystem")
+                      .child(S.document().schemaType("homeMarketEcosystem").documentId("homeMarketEcosystem")),
+                    S.listItem()
+                      .title("Company Profile Video")
+                      .id("homeCompanyProfileVideo")
+                      .child(S.document().schemaType("homeCompanyProfileVideo").documentId("homeCompanyProfileVideo")),
+                    S.listItem()
+                      .title("Testimonials")
+                      .id("homeTestimonials")
+                      .child(S.document().schemaType("homeTestimonials").documentId("homeTestimonials")),
                   ])
               ),
 
