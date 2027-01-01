@@ -316,6 +316,8 @@ export interface HomeSolutionSection {
 
 export interface HomeRecentProjectSection {
   title?: string;
+  showcaseTitle?: string;
+  showcaseButtonLabel?: string;
   showcaseText?: string;
   showcaseImage?: SanityImage;
   projects?: Array<{
