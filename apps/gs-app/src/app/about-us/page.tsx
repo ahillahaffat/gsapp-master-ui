@@ -3,6 +3,7 @@ import {
   aboutUsPageQuery,
   AboutUsPageSource,
   allTeamMembersQuery,
+  SanityImage,
   TeamMemberSource,
 } from '../../lib/sanity.queries';
 import BoardDirections from '../components/about-us/board-directions';
@@ -21,6 +22,11 @@ import WorkflowSection, {
 } from '../components/about-us/workflow-section';
 
 export const revalidate = 60;
+
+const getWorkflowIconUrl = (image?: SanityImage) => {
+  if (!image?.asset?._ref) return undefined;
+  return urlFor(image).width(128).height(128).fit('max').url();
+};
 
 const defaultHeroSlides: HeroSlide[] = [
   {
@@ -95,8 +101,8 @@ export default async function AboutUsPage() {
           name: track.name,
           text: track.text,
           color: track.color,
-          icon: track.icon,
-          secondIcon: track.secondIcon,
+          icon: getWorkflowIconUrl(track.icon),
+          secondIcon: getWorkflowIconUrl(track.secondIcon),
         },
       ];
     }) ?? [];
@@ -115,6 +121,11 @@ export default async function AboutUsPage() {
         },
       ];
     }) ?? [];
+
+  const integrationIcon = getWorkflowIconUrl(
+    aboutUs?.workflow?.integrationIcon
+  );
+  const resultIcon = getWorkflowIconUrl(aboutUs?.workflow?.resultIcon);
 
   const coreValues =
     aboutUs?.coreValues?.values?.flatMap<CoreValueContent>((value) => {
@@ -148,6 +159,8 @@ export default async function AboutUsPage() {
         description={aboutUs?.workflow?.description}
         tracks={workflowTracks.length === 3 ? workflowTracks : undefined}
         stages={workflowStages.length === 3 ? workflowStages : undefined}
+        integrationIcon={integrationIcon}
+        resultIcon={resultIcon}
         resultLabel={aboutUs?.workflow?.resultLabel}
       />
       <CoreValues

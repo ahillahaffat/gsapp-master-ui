@@ -7,18 +7,6 @@ export interface SanityImage {
   alt?: string;
 }
 
-export type WorkflowIconValue =
-  | 'box'
-  | 'spline'
-  | 'mapPin'
-  | 'database'
-  | 'cuboid'
-  | 'route'
-  | 'landPlot'
-  | 'scanLine'
-  | 'userRoundRuler'
-  | 'network'
-  | 'workflow';
 // Get all articles, sorted by publishedAt date
 export const allArticlesQuery = groq`
   *[_type == "article"] | order(publishedAt desc) {
@@ -181,6 +169,8 @@ export const aboutUsPageQuery = groq`
         text,
         image
       },
+      integrationIcon,
+      resultIcon,
       resultLabel
     },
     team {
@@ -246,8 +236,8 @@ export interface AboutUsPageSource {
       name?: string;
       text?: string;
       color?: string;
-      icon?: WorkflowIconValue;
-      secondIcon?: WorkflowIconValue;
+      icon?: SanityImage;
+      secondIcon?: SanityImage;
     }>;
     stages?: Array<{
       _key: string;
@@ -256,6 +246,8 @@ export interface AboutUsPageSource {
       text?: string;
       image?: SanityImage;
     }>;
+    integrationIcon?: SanityImage;
+    resultIcon?: SanityImage;
     resultLabel?: string;
   };
   team?: {

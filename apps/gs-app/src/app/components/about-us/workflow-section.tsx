@@ -1,35 +1,13 @@
 'use client';
 
-import {
-  Cuboid,
-  Database,
-  LandPlot,
-  LocateFixed,
-  Network,
-  Route,
-  ScanLine,
-  Workflow,
-} from 'lucide-react';
+import { Network, Workflow } from 'lucide-react';
 import { useState } from 'react';
-
-export type WorkflowIcon =
-  | 'box'
-  | 'spline'
-  | 'mapPin'
-  | 'database'
-  | 'cuboid'
-  | 'route'
-  | 'landPlot'
-  | 'scanLine'
-  | 'userRoundRuler'
-  | 'network'
-  | 'workflow';
 
 export interface WorkflowTrack {
   name: string;
   color: string;
-  icon: WorkflowIcon;
-  secondIcon?: WorkflowIcon;
+  icon?: string;
+  secondIcon?: string;
   text: string;
 }
 
@@ -45,6 +23,8 @@ interface ConvergenceSectionProps {
   description?: string;
   tracks?: WorkflowTrack[];
   stages?: WorkflowStage[];
+  integrationIcon?: string;
+  resultIcon?: string;
   resultLabel?: string;
 }
 
@@ -52,22 +32,22 @@ const defaultTracks: WorkflowTrack[] = [
   {
     name: 'BIM',
     color: '#1d6ff2',
-    icon: 'database',
-    secondIcon: 'cuboid',
+    icon: undefined,
+    secondIcon: undefined,
     text: 'Integrasi model dan informasi infrastruktur ke dalam satu lingkungan kerja digital.',
   },
   {
     name: 'Geometry',
     color: '#0d9488',
-    icon: 'route',
-    secondIcon: 'landPlot',
+    icon: undefined,
+    secondIcon: undefined,
     text: 'Presisi bentuk, dimensi, dan ruang dalam perencanaan jalan serta infrastruktur.',
   },
   {
     name: 'Geomatika',
     color: '#ea580c',
-    icon: 'scanLine',
-    secondIcon: 'userRoundRuler',
+    icon: undefined,
+    secondIcon: undefined,
     text: 'Akuisisi dan pengolahan data spasial untuk menghasilkan informasi lokasi yang akurat.',
   },
 ];
@@ -108,26 +88,6 @@ const nodes = [
   { id: 'merge', x: 750, y: 180, stage: 2, track: -1 },
 ];
 
-const nodeIcons = [
-  [Database, Cuboid],
-  [Route, LandPlot],
-  [ScanLine, LocateFixed],
-] as const;
-
-const iconMap: Record<WorkflowIcon, typeof Database> = {
-  box: Database,
-  spline: Route,
-  mapPin: ScanLine,
-  database: Database,
-  cuboid: Cuboid,
-  route: Route,
-  landPlot: LandPlot,
-  scanLine: ScanLine,
-  userRoundRuler: LocateFixed,
-  network: Network,
-  workflow: Workflow,
-};
-
 const trackY = [80, 180, 280];
 
 export default function ConvergenceSection({
@@ -135,6 +95,8 @@ export default function ConvergenceSection({
   description = 'Tiga tahap kerja yang kami jalankan, dari pengumpulan data lapangan hingga integrasi hasil untuk mendukung keputusan desain.',
   tracks = defaultTracks,
   stages = defaultStages,
+  integrationIcon,
+  resultIcon,
   resultLabel = 'Keputusan Desain',
 }: ConvergenceSectionProps) {
   const [active, setActive] = useState(nodes[0]);
@@ -202,17 +164,12 @@ export default function ConvergenceSection({
               {nodes.map((n) => {
                 const selected = active.id === n.id;
                 const color = tracks[n.track]?.color ?? '#0d2a5e';
-                const Icon =
+                const icon =
                   n.track >= 0
-                    ? iconMap[
-                        (n.stage === 0
-                          ? tracks[n.track]?.icon
-                          : tracks[n.track]?.secondIcon) ??
-                          (n.stage === 0 ? 'database' : 'cuboid')
-                      ] ??
-                      nodeIcons[n.track]?.[n.stage === 0 ? 0 : 1] ??
-                      Network
-                    : Network;
+                    ? n.stage === 0
+                      ? tracks[n.track]?.icon
+                      : tracks[n.track]?.secondIcon
+                    : integrationIcon;
                 const r = n.track === -1 ? 30 : 20;
                 return (
                   <g
@@ -244,19 +201,41 @@ export default function ConvergenceSection({
                       stroke={color}
                       strokeWidth={2}
                     />
-                    <Icon
-                      x={n.x - r / 2}
-                      y={n.y - r / 2}
-                      width={r}
-                      height={r}
-                      color={selected ? '#fff' : color}
-                    />
+                    {icon ? (
+                      <image
+                        href={icon}
+                        x={n.x - r * 0.55}
+                        y={n.y - r * 0.55}
+                        width={r * 1.1}
+                        height={r * 1.1}
+                        preserveAspectRatio="xMidYMid meet"
+                      />
+                    ) : (
+                      <Network
+                        x={n.x - r / 2}
+                        y={n.y - r / 2}
+                        width={r}
+                        height={r}
+                        color={selected ? '#fff' : color}
+                      />
+                    )}
                   </g>
                 );
               })}
 
               <circle cx={904} cy={180} r={24} fill="#1d6ff2" />
-              <Workflow x={888} y={164} width={32} height={32} color="#fff" />
+              {resultIcon ? (
+                <image
+                  href={resultIcon}
+                  x={888}
+                  y={164}
+                  width={32}
+                  height={32}
+                  preserveAspectRatio="xMidYMid meet"
+                />
+              ) : (
+                <Workflow x={888} y={164} width={32} height={32} color="#fff" />
+              )}
               <text
                 x={920}
                 y={222}
