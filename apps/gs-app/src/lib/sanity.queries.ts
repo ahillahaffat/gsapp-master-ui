@@ -199,7 +199,8 @@ export const aboutUsPageQuery = groq`
       values[] {
         _key,
         title,
-        text
+        text,
+        pattern
       }
     }
   }
@@ -277,6 +278,7 @@ export interface AboutUsPageSource {
       _key: string;
       title?: string;
       text?: string;
+      pattern?: SanityImage;
     }>;
   };
 }

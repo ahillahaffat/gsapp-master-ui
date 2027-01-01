@@ -5,31 +5,35 @@ import { useState } from 'react';
 type CoreValue = {
   title: string;
   text: string;
-  pattern: string;
+  pattern?: string;
 };
 
-export type CoreValueContent = Pick<CoreValue, 'title' | 'text'>;
+export type CoreValueContent = Pick<CoreValue, 'title' | 'text' | 'pattern'>;
 
 const defaultValues: CoreValue[] = [
   {
     title: 'Integrasi Teknologi',
     text: 'Menggabungkan teknologi dan keahlian secara menyeluruh untuk kebutuhan proyek.',
-    pattern: 'M40 0V200M80 0V200M120 0V200M160 0V200M0 40H200M0 80H200M0 120H200M0 160H200',
+    pattern:
+      'M40 0V200M80 0V200M120 0V200M160 0V200M0 40H200M0 80H200M0 120H200M0 160H200',
   },
   {
     title: 'Presisi & Kualitas',
     text: 'Mengutamakan ketepatan informasi dan standar kerja di setiap hasil.',
-    pattern: 'M100 30a70 70 0 1 0 .1 0M100 65a35 35 0 1 0 .1 0M100 0V200M0 100H200',
+    pattern:
+      'M100 30a70 70 0 1 0 .1 0M100 65a35 35 0 1 0 .1 0M100 0V200M0 100H200',
   },
   {
     title: 'Adaptif & Inovatif',
     text: 'Terbuka terhadap perkembangan teknologi dan solusi aplikatif di lapangan.',
-    pattern: 'M0 50C60 10 110 100 200 40M0 95C60 55 110 145 200 85M0 140C60 100 110 190 200 130M0 185C60 145 110 225 200 175',
+    pattern:
+      'M0 50C60 10 110 100 200 40M0 95C60 55 110 145 200 85M0 140C60 100 110 190 200 130M0 185C60 145 110 225 200 175',
   },
   {
     title: 'Kolaborasi & Berkelanjutan',
     text: 'Membangun kemitraan jangka panjang dan mendukung hasil pekerjaan yang terjaga.',
-    pattern: 'M40 50 160 40 150 160 50 140 40 50 150 160M160 40 50 140M40 42a8 8 0 1 0 .1 0M160 32a8 8 0 1 0 .1 0M150 152a8 8 0 1 0 .1 0M50 132a8 8 0 1 0 .1 0',
+    pattern:
+      'M40 50 160 40 150 160 50 140 40 50 150 160M160 40 50 140M40 42a8 8 0 1 0 .1 0M160 32a8 8 0 1 0 .1 0M150 152a8 8 0 1 0 .1 0M50 132a8 8 0 1 0 .1 0',
   },
 ];
 
@@ -50,6 +54,7 @@ export default function CoreValues({
   const values = contentValues.map((value, index) => ({
     ...defaultValues[index],
     ...value,
+    pattern: value.pattern ?? defaultValues[index].pattern,
   }));
 
   return (
@@ -68,7 +73,9 @@ export default function CoreValues({
       <div className="relative z-10 mx-auto max-w-[1304px]">
         <header className="grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <p className="mb-5 text-[11px] uppercase tracking-[0.4em] text-[#d3efff]">{eyebrow}</p>
+            <p className="mb-5 text-[11px] uppercase tracking-[0.4em] text-[#d3efff]">
+              {eyebrow}
+            </p>
             <h2 className="max-w-[14ch] text-[clamp(40px,6vw,80px)] font-bold leading-none tracking-[-0.02em]">
               {title}
             </h2>
@@ -80,7 +87,11 @@ export default function CoreValues({
 
         <div className="mt-14 grid items-center gap-10 lg:mt-20 lg:grid-cols-2 lg:gap-20">
           {/* Tumpukan lapisan: lapisan aktif terpisah dan menyala */}
-          <svg viewBox="0 0 400 500" aria-hidden="true" className="mx-auto w-full max-w-[520px] lg:order-2">
+          <svg
+            viewBox="0 0 400 500"
+            aria-hidden="true"
+            className="mx-auto w-full max-w-[520px] lg:order-2"
+          >
             {[3, 2, 1, 0].map((i) => {
               const on = i === active;
               const gap = i < active ? -40 : i > active ? 40 : 0;
@@ -101,13 +112,25 @@ export default function CoreValues({
                       fillOpacity={on ? 0.95 : 0.75}
                       stroke="#d3efff"
                     />
-                    <path
-                      d={values[i].pattern}
-                      fill="none"
-                      stroke={on ? '#0064bd' : '#d3efff'}
-                      strokeOpacity={on ? 1 : 0.35}
-                      strokeWidth="1.5"
-                    />
+                    {values[i].pattern?.startsWith('http') ? (
+                      <image
+                        href={values[i].pattern}
+                        x="0"
+                        y="0"
+                        width="200"
+                        height="200"
+                        opacity={on ? 1 : 0.35}
+                        preserveAspectRatio="xMidYMid meet"
+                      />
+                    ) : (
+                      <path
+                        d={values[i].pattern ?? ''}
+                        fill="none"
+                        stroke={on ? '#0064bd' : '#d3efff'}
+                        strokeOpacity={on ? 1 : 0.35}
+                        strokeWidth="1.5"
+                      />
+                    )}
                   </g>
                 </g>
               );
@@ -136,7 +159,9 @@ export default function CoreValues({
                     </span>
                     <span
                       className={`grid transition-all duration-500 ${
-                        on ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[1fr] opacity-100 lg:grid-rows-[0fr] lg:opacity-0'
+                        on
+                          ? 'grid-rows-[1fr] opacity-100'
+                          : 'grid-rows-[1fr] opacity-100 lg:grid-rows-[0fr] lg:opacity-0'
                       }`}
                     >
                       <span className="overflow-hidden">

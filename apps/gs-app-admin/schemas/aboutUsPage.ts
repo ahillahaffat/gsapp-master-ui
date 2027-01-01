@@ -342,6 +342,14 @@ export default defineType({
                   rows: 3,
                   validation: (Rule) => Rule.required(),
                 }),
+                defineField({
+                  name: 'pattern',
+                  title: 'Pattern / Gambar Dekorasi',
+                  type: 'image',
+                  description:
+                    'Upload pattern transparan. Ukuran akan menyesuaikan area pattern yang sudah ada.',
+                  options: { hotspot: true },
+                }),
               ],
               preview: { select: { title: 'title', subtitle: 'text' } },
             }),

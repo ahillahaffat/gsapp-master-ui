@@ -130,7 +130,15 @@ export default async function AboutUsPage() {
   const coreValues =
     aboutUs?.coreValues?.values?.flatMap<CoreValueContent>((value) => {
       if (!value.title || !value.text) return [];
-      return [{ title: value.title, text: value.text }];
+      return [
+        {
+          title: value.title,
+          text: value.text,
+          pattern: value.pattern
+            ? urlFor(value.pattern).width(400).height(400).fit('max').url()
+            : undefined,
+        },
+      ];
     }) ?? [];
 
   const members =
