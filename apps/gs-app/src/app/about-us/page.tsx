@@ -7,13 +7,13 @@ import {
 } from '../../lib/sanity.queries';
 import BoardDirections from '../components/about-us/board-directions';
 import ComproSection from '../components/about-us/compro-section';
-import CoreValues, { CoreValueContent } from '../components/about-us/core-values';
+import CoreValues, {
+  CoreValueContent,
+} from '../components/about-us/core-values';
 import IntegratedExpertise, {
   ExpertiseItem,
 } from '../components/about-us/expertise-section';
-import HeroAbout, {
-  HeroSlide,
-} from '../components/about-us/hero-section';
+import HeroAbout, { HeroSlide } from '../components/about-us/hero-section';
 import VisionMission from '../components/about-us/visi-misi';
 import WorkflowSection, {
   WorkflowStage,
@@ -96,6 +96,7 @@ export default async function AboutUsPage() {
           text: track.text,
           color: track.color,
           icon: track.icon,
+          secondIcon: track.secondIcon,
         },
       ];
     }) ?? [];

@@ -105,7 +105,12 @@ export default defineType({
       fields: [
         requiredText('Judul', 'title'),
         requiredText('Judul Berwarna', 'highlightedTitle'),
-        defineField({ name: 'description', title: 'Deskripsi', type: 'text', rows: 3 }),
+        defineField({
+          name: 'description',
+          title: 'Deskripsi',
+          type: 'text',
+          rows: 3,
+        }),
         defineField({
           name: 'items',
           title: 'Daftar Keahlian',
@@ -118,7 +123,12 @@ export default defineType({
               name: 'expertiseItem',
               fields: [
                 requiredText('Nama', 'name'),
-                defineField({ name: 'text', title: 'Deskripsi', type: 'text', rows: 3 }),
+                defineField({
+                  name: 'text',
+                  title: 'Deskripsi',
+                  type: 'text',
+                  rows: 3,
+                }),
                 defineField({
                   name: 'image',
                   title: 'Gambar',
@@ -127,7 +137,9 @@ export default defineType({
                   validation: (Rule) => Rule.required(),
                 }),
               ],
-              preview: { select: { title: 'name', subtitle: 'text', media: 'image' } },
+              preview: {
+                select: { title: 'name', subtitle: 'text', media: 'image' },
+              },
             }),
           ],
         }),
@@ -140,7 +152,12 @@ export default defineType({
       group: 'workflow',
       fields: [
         requiredText('Judul', 'title'),
-        defineField({ name: 'description', title: 'Deskripsi', type: 'text', rows: 3 }),
+        defineField({
+          name: 'description',
+          title: 'Deskripsi',
+          type: 'text',
+          rows: 3,
+        }),
         defineField({
           name: 'tracks',
           title: 'Disiplin',
@@ -153,24 +170,56 @@ export default defineType({
               name: 'workflowTrack',
               fields: [
                 requiredText('Nama', 'name'),
-                defineField({ name: 'text', title: 'Deskripsi', type: 'text', rows: 3 }),
+                defineField({
+                  name: 'text',
+                  title: 'Deskripsi',
+                  type: 'text',
+                  rows: 3,
+                }),
                 defineField({
                   name: 'color',
                   title: 'Warna (hex)',
                   type: 'string',
                   initialValue: '#1d6ff2',
                   validation: (Rule) =>
-                    Rule.required().regex(/^#[0-9a-fA-F]{6}$/, { name: 'hex color' }),
+                    Rule.required().regex(/^#[0-9a-fA-F]{6}$/, {
+                      name: 'hex color',
+                    }),
                 }),
                 defineField({
                   name: 'icon',
-                  title: 'Ikon',
+                  title: 'Ikon Tahap 01',
                   type: 'string',
                   options: {
                     list: [
-                      { title: 'Box / BIM', value: 'box' },
-                      { title: 'Spline / Geometry', value: 'spline' },
-                      { title: 'Pin / Geomatika', value: 'mapPin' },
+                      { title: 'Database', value: 'database' },
+                      { title: 'Kubus 3D', value: 'cuboid' },
+                      { title: 'Rute / Jalan', value: 'route' },
+                      { title: 'Bidang Tanah', value: 'landPlot' },
+                      { title: 'Scan / Akuisisi', value: 'scanLine' },
+                      { title: 'Surveyor', value: 'userRoundRuler' },
+                      // Nilai lama tetap tersedia agar dokumen existing tidak rusak.
+                      { title: 'Box (legacy)', value: 'box' },
+                      { title: 'Spline (legacy)', value: 'spline' },
+                      { title: 'Pin (legacy)', value: 'mapPin' },
+                    ],
+                  },
+                  validation: (Rule) => Rule.required(),
+                }),
+                defineField({
+                  name: 'secondIcon',
+                  title: 'Ikon Tahap 02',
+                  type: 'string',
+                  options: {
+                    list: [
+                      { title: 'Database', value: 'database' },
+                      { title: 'Kubus 3D', value: 'cuboid' },
+                      { title: 'Rute / Jalan', value: 'route' },
+                      { title: 'Bidang Tanah', value: 'landPlot' },
+                      { title: 'Scan / Akuisisi', value: 'scanLine' },
+                      { title: 'Surveyor', value: 'userRoundRuler' },
+                      { title: 'Network', value: 'network' },
+                      { title: 'Workflow', value: 'workflow' },
                     ],
                   },
                   validation: (Rule) => Rule.required(),
@@ -193,7 +242,12 @@ export default defineType({
               fields: [
                 requiredText('Judul', 'title'),
                 requiredText('Label Pendek Diagram', 'shortLabel'),
-                defineField({ name: 'text', title: 'Deskripsi', type: 'text', rows: 3 }),
+                defineField({
+                  name: 'text',
+                  title: 'Deskripsi',
+                  type: 'text',
+                  rows: 3,
+                }),
                 defineField({
                   name: 'image',
                   title: 'Gambar',
@@ -202,7 +256,9 @@ export default defineType({
                   validation: (Rule) => Rule.required(),
                 }),
               ],
-              preview: { select: { title: 'title', subtitle: 'text', media: 'image' } },
+              preview: {
+                select: { title: 'title', subtitle: 'text', media: 'image' },
+              },
             }),
           ],
         }),
@@ -310,11 +366,17 @@ export default defineType({
       title: 'Team Section',
       type: 'object',
       group: 'team',
-      description: 'Anggota tim dikelola melalui koleksi Tim / Struktur Organisasi.',
+      description:
+        'Anggota tim dikelola melalui koleksi Tim / Struktur Organisasi.',
       fields: [
         requiredText('Label Kecil', 'eyebrow'),
         requiredText('Judul', 'title'),
-        defineField({ name: 'subtitle', title: 'Subjudul', type: 'text', rows: 3 }),
+        defineField({
+          name: 'subtitle',
+          title: 'Subjudul',
+          type: 'text',
+          rows: 3,
+        }),
       ],
     }),
   ],

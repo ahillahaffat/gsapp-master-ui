@@ -6,6 +6,19 @@ export interface SanityImage {
   crop?: { top: number; bottom: number; left: number; right: number };
   alt?: string;
 }
+
+export type WorkflowIconValue =
+  | 'box'
+  | 'spline'
+  | 'mapPin'
+  | 'database'
+  | 'cuboid'
+  | 'route'
+  | 'landPlot'
+  | 'scanLine'
+  | 'userRoundRuler'
+  | 'network'
+  | 'workflow';
 // Get all articles, sorted by publishedAt date
 export const allArticlesQuery = groq`
   *[_type == "article"] | order(publishedAt desc) {
@@ -158,7 +171,8 @@ export const aboutUsPageQuery = groq`
         name,
         text,
         color,
-        icon
+        icon,
+        secondIcon
       },
       stages[] {
         _key,
@@ -232,7 +246,8 @@ export interface AboutUsPageSource {
       name?: string;
       text?: string;
       color?: string;
-      icon?: 'box' | 'spline' | 'mapPin';
+      icon?: WorkflowIconValue;
+      secondIcon?: WorkflowIconValue;
     }>;
     stages?: Array<{
       _key: string;
@@ -645,7 +660,11 @@ export interface GeomatikaDetailSource {
   image?: SanityImage;
   detailProjects?: {
     title?: string;
-    projects?: Array<{ title?: string; description?: string; image?: SanityImage }>;
+    projects?: Array<{
+      title?: string;
+      description?: string;
+      image?: SanityImage;
+    }>;
   };
   detailDisciplines?: {
     title?: string;
@@ -664,7 +683,11 @@ export interface GeometryFeatureSource {
   image?: SanityImage;
   detailProjects?: {
     title?: string;
-    projects?: Array<{ title?: string; description?: string; image?: SanityImage }>;
+    projects?: Array<{
+      title?: string;
+      description?: string;
+      image?: SanityImage;
+    }>;
   };
   detailDisciplines?: {
     title?: string;

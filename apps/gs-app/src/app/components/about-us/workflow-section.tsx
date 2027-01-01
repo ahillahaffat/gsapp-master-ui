@@ -1,14 +1,35 @@
 'use client';
 
-import { Box, MapPin, Network, Spline, Target } from 'lucide-react';
+import {
+  Cuboid,
+  Database,
+  LandPlot,
+  LocateFixed,
+  Network,
+  Route,
+  ScanLine,
+  Workflow,
+} from 'lucide-react';
 import { useState } from 'react';
 
-export type WorkflowIcon = 'box' | 'spline' | 'mapPin';
+export type WorkflowIcon =
+  | 'box'
+  | 'spline'
+  | 'mapPin'
+  | 'database'
+  | 'cuboid'
+  | 'route'
+  | 'landPlot'
+  | 'scanLine'
+  | 'userRoundRuler'
+  | 'network'
+  | 'workflow';
 
 export interface WorkflowTrack {
   name: string;
   color: string;
   icon: WorkflowIcon;
+  secondIcon?: WorkflowIcon;
   text: string;
 }
 
@@ -31,19 +52,22 @@ const defaultTracks: WorkflowTrack[] = [
   {
     name: 'BIM',
     color: '#1d6ff2',
-    icon: 'box',
+    icon: 'database',
+    secondIcon: 'cuboid',
     text: 'Integrasi model dan informasi infrastruktur ke dalam satu lingkungan kerja digital.',
   },
   {
     name: 'Geometry',
     color: '#0d9488',
-    icon: 'spline',
+    icon: 'route',
+    secondIcon: 'landPlot',
     text: 'Presisi bentuk, dimensi, dan ruang dalam perencanaan jalan serta infrastruktur.',
   },
   {
     name: 'Geomatika',
     color: '#ea580c',
-    icon: 'mapPin',
+    icon: 'scanLine',
+    secondIcon: 'userRoundRuler',
     text: 'Akuisisi dan pengolahan data spasial untuk menghasilkan informasi lokasi yang akurat.',
   },
 ];
@@ -84,7 +108,26 @@ const nodes = [
   { id: 'merge', x: 750, y: 180, stage: 2, track: -1 },
 ];
 
-const icons = { box: Box, spline: Spline, mapPin: MapPin };
+const nodeIcons = [
+  [Database, Cuboid],
+  [Route, LandPlot],
+  [ScanLine, LocateFixed],
+] as const;
+
+const iconMap: Record<WorkflowIcon, typeof Database> = {
+  box: Database,
+  spline: Route,
+  mapPin: ScanLine,
+  database: Database,
+  cuboid: Cuboid,
+  route: Route,
+  landPlot: LandPlot,
+  scanLine: ScanLine,
+  userRoundRuler: LocateFixed,
+  network: Network,
+  workflow: Workflow,
+};
+
 const trackY = [80, 180, 280];
 
 export default function ConvergenceSection({
@@ -159,8 +202,17 @@ export default function ConvergenceSection({
               {nodes.map((n) => {
                 const selected = active.id === n.id;
                 const color = tracks[n.track]?.color ?? '#0d2a5e';
-                const trackIcon = tracks[n.track]?.icon;
-                const Icon = trackIcon ? icons[trackIcon] : Network;
+                const Icon =
+                  n.track >= 0
+                    ? iconMap[
+                        (n.stage === 0
+                          ? tracks[n.track]?.icon
+                          : tracks[n.track]?.secondIcon) ??
+                          (n.stage === 0 ? 'database' : 'cuboid')
+                      ] ??
+                      nodeIcons[n.track]?.[n.stage === 0 ? 0 : 1] ??
+                      Network
+                    : Network;
                 const r = n.track === -1 ? 30 : 20;
                 return (
                   <g
@@ -203,7 +255,8 @@ export default function ConvergenceSection({
                 );
               })}
 
-              <Target x={904} y={164} width={32} height={32} color="#0d2a5e" />
+              <circle cx={904} cy={180} r={24} fill="#1d6ff2" />
+              <Workflow x={888} y={164} width={32} height={32} color="#fff" />
               <text
                 x={920}
                 y={222}
@@ -231,13 +284,11 @@ export default function ConvergenceSection({
             </svg>
           </div>
 
-          {/* Detail node yang sedang dipilih */}
           <div
             className="grid items-center gap-4 border-t border-[#DCE6F2] p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-6 sm:p-6"
             aria-live="polite"
           >
             <div className="relative aspect-[2/1] overflow-hidden rounded-xl bg-slate-100 sm:aspect-[16/10]">
-              {/* Semua foto ditumpuk supaya pergantiannya fade */}
               {stages.map(({ title, image }, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
