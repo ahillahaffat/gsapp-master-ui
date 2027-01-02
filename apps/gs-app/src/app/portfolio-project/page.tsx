@@ -41,6 +41,79 @@ interface PortfolioProjectSource {
   metrics?: Array<{ label?: string; value?: string }>;
 }
 
+const dummyPortfolioProjects: PortfolioProject[] = [
+  {
+    id: 'dummy-survey-jakarta',
+    title: 'Pemetaan Topografi Kawasan Jakarta',
+    category: 'Survey',
+    description: 'Akuisisi data topografi dan pemetaan kondisi eksisting kawasan.',
+    image: '/images/hero.jpg',
+    date: '2026-01-15',
+    location: 'Jakarta',
+    projectType: 'Topographic Survey',
+  },
+  {
+    id: 'dummy-bim-bandung',
+    title: 'BIM Coordination Gedung Perkantoran',
+    category: 'BIM',
+    description: 'Koordinasi model lintas disiplin untuk mendukung proses konstruksi.',
+    image: '/images/bim.webp',
+    date: '2025-11-08',
+    location: 'Bandung',
+    projectType: 'BIM Coordination',
+  },
+  {
+    id: 'dummy-mapping-papua',
+    title: 'Pemetaan Koridor Infrastruktur Papua',
+    category: 'Mapping',
+    description: 'Penyusunan data spasial untuk perencanaan koridor infrastruktur.',
+    image: '/images/papua.JPG',
+    date: '2025-09-21',
+    location: 'Papua',
+    projectType: 'Spatial Mapping',
+  },
+  {
+    id: 'dummy-modelling-surabaya',
+    title: 'Digital Terrain Model Surabaya',
+    category: 'Modelling',
+    description: 'Pemodelan permukaan digital dari data survei dan fotogrametri.',
+    image: '/images/geometry.webp',
+    date: '2025-07-04',
+    location: 'Surabaya',
+    projectType: '3D Modelling',
+  },
+  {
+    id: 'dummy-geomatika-bali',
+    title: 'Analisis Geospasial Wilayah Pesisir',
+    category: 'Geomatika',
+    description: 'Analisis data geospasial untuk mendukung evaluasi wilayah pesisir.',
+    image: '/images/geomatika.webp',
+    date: '2024-12-12',
+    location: 'Bali',
+    projectType: 'Geospatial Analysis',
+  },
+  {
+    id: 'dummy-survey-bogor',
+    title: 'Survey Detail Area Bendungan',
+    category: 'Survey',
+    description: 'Pengukuran detail area dan dokumentasi kondisi lapangan.',
+    image: '/images/bendungan.jpg',
+    date: '2024-08-19',
+    location: 'Bogor',
+    projectType: 'Engineering Survey',
+  },
+  {
+    id: 'dummy-mapping-indonesia',
+    title: 'Peta Tematik Indonesia',
+    category: 'Mapping',
+    description: 'Visualisasi data tematik sebagai dasar komunikasi dan pengambilan keputusan.',
+    image: '/images/peta-indo.png',
+    date: '2023-05-27',
+    location: 'Indonesia',
+    projectType: 'Thematic Mapping',
+  },
+];
+
 export const revalidate = 60;
 
 export default async function PortfolioProjectRoute() {
@@ -48,7 +121,7 @@ export default async function PortfolioProjectRoute() {
     .fetch<PortfolioProjectSource[]>(portfolioProjectsQuery)
     .catch(() => []);
 
-  const projects: PortfolioProject[] = sourceProjects.flatMap((project) => {
+  const projectsFromSanity: PortfolioProject[] = sourceProjects.flatMap((project) => {
     if (!project.title || !project.category || !project.image) return [];
 
     return [
@@ -90,6 +163,10 @@ export default async function PortfolioProjectRoute() {
       },
     ];
   });
+
+  const projects = projectsFromSanity.length
+    ? projectsFromSanity
+    : dummyPortfolioProjects;
 
   return (
     <>

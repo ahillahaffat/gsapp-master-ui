@@ -98,6 +98,12 @@ export default function TablesListPortfolio({
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#032972] via-[#061c3d] to-[#020b18] px-5 py-14 text-white sm:px-8 lg:px-12 lg:py-24">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[#032972] via-[#032972]/70 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_86%,transparent)]">
+        <div
+          className="absolute -inset-[18%] -translate-y-[16%] bg-contain bg-[center_35%] bg-no-repeat grayscale opacity-[0.20] mix-blend-screen"
+          style={{ backgroundImage: "url('/images/peta-indo.png')" }}
+        />
+      </div>
       <div className="relative z-10 mx-auto max-w-[1500px]">
         <div className="overflow-hidden rounded-[1.6rem] border border-white/[0.13] bg-[#020b18] shadow-[0_24px_70px_rgba(0,0,0,0.28)]">
           <div className="flex flex-col gap-6 border-b border-white/[0.09] px-6 py-6 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-9 lg:py-7">
