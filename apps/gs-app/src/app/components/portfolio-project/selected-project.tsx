@@ -262,10 +262,13 @@ function ProjectDetail({
 export default function SelectedProject({ projects }: SelectedProjectProps) {
   const [selectedProject, setSelectedProject] =
     useState<PortfolioProject | null>(null);
-  const visibleProjects = projects.length ? projects : fallbackProjects;
+  const visibleProjects = (projects.length ? projects : fallbackProjects).slice(
+    0,
+    5
+  );
 
   return (
-    <section className="relative min-h-[620px] overflow-hidden bg-gradient-to-b from-[#0a63b8] via-[#0860b2] to-[#032972] px-5 py-20 text-white sm:min-h-[700px] sm:px-8 lg:min-h-[820px] lg:px-12 lg:py-28">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#0a63b8] via-[#0860b2] to-[#032972] px-5 py-20 text-white sm:px-8 lg:px-12 lg:py-28">
       <div className="pointer-events-none absolute inset-0 opacity-60">
         <svg
           viewBox="0 0 1440 820"
@@ -311,13 +314,21 @@ export default function SelectedProject({ projects }: SelectedProjectProps) {
           </span>
         </div>
 
-        <div className="mx-auto grid max-w-[1280px] gap-6 lg:grid-cols-3">
-          {visibleProjects.map((project) => (
+        <div className="mx-auto grid max-w-[1280px] gap-5 sm:grid-cols-2 lg:grid-cols-12">
+          {visibleProjects.map((project, index) => (
             <article
               key={project.id}
-              className="group rounded-[1.25rem] bg-[#032972]/35 p-2.5 backdrop-blur-xl transition duration-500 hover:bg-[#032972]/50"
+              className={`group rounded-[1.25rem] bg-[#032972]/35 p-2.5 backdrop-blur-xl transition duration-500 hover:bg-[#032972]/50 ${
+                index === 0 ? 'lg:col-span-4' : 'lg:col-span-2'
+              }`}
             >
-              <div className="relative aspect-[1.55/1] overflow-hidden rounded-[0.95rem] bg-[#e8f2ff]/10">
+              <div
+                className={`relative overflow-hidden rounded-[0.95rem] bg-[#e8f2ff]/10 ${
+                  index === 0
+                    ? 'aspect-[1.55/1]'
+                    : 'aspect-[1.05/1] lg:aspect-[0.82/1]'
+                }`}
+              >
                 <img
                   src={project.image}
                   alt={project.title}
@@ -327,17 +338,21 @@ export default function SelectedProject({ projects }: SelectedProjectProps) {
                 <span className="absolute left-3 top-3 rounded-full bg-[#032972]/55 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-white/85 backdrop-blur-md">
                   {project.category}
                 </span>
-                {(project.model3d || project.image) && (
+                {project.model3d && (
                   <span className="absolute bottom-3 right-3 rounded-full bg-[#19bfd9]/90 px-3 py-1.5 text-[9px] font-bold text-white shadow-[0_8px_20px_rgba(25,191,217,0.25)]">
                     3D
                   </span>
                 )}
               </div>
               <div className="px-3 pb-3 pt-4">
-                <h3 className="text-lg font-semibold leading-tight tracking-[-0.025em] text-white">
+                <h3
+                  className={`font-semibold leading-tight tracking-[-0.025em] text-white ${
+                    index === 0 ? 'text-lg' : 'text-sm sm:text-base'
+                  }`}
+                >
                   {project.title}
                 </h3>
-                <p className="mt-1.5 text-xs text-white/55">
+                <p className="mt-1.5 line-clamp-2 text-xs text-white/55">
                   {project.location || project.projectType || project.category}
                   {project.date
                     ? ` · ${new Date(project.date).getFullYear()}`
@@ -346,9 +361,9 @@ export default function SelectedProject({ projects }: SelectedProjectProps) {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(project)}
-                  className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#9aeaff] transition hover:text-white"
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#9aeaff] transition hover:text-white"
                 >
-                  Lihat gambar & model 3D <ArrowUpRight className="h-5 w-5" />
+                  Lihat detail <ArrowUpRight className="h-4 w-4" />
                 </button>
               </div>
             </article>

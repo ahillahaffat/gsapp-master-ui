@@ -6,12 +6,15 @@ export interface PortfolioProject {
   id: string;
   title: string;
   category: string;
+  clientLogo?: string;
   description: string;
   image: string;
   date?: string;
   location?: string;
   projectType?: string;
   gallery?: string[];
+  documentationImages?: string[];
+  resultImages?: string[];
   model3d?: string;
   metrics?: Array<{ label: string; value: string }>;
 }
