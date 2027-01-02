@@ -58,10 +58,10 @@ export default function DocumentationWork({
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#020b18] via-[#06172f] to-[#032972] px-5 py-16 text-white sm:px-8 lg:px-12 lg:py-24">
       <div
-        className="pointer-events-none absolute inset-0 bg-center bg-no-repeat opacity-30 mix-blend-screen"
+        className="pointer-events-none absolute inset-0 bg-center bg-no-repeat opacity-90 mix-blend-screen"
         style={{
-          backgroundImage: "url('/images/portfolio-satellite.webp')",
-          backgroundSize: 'auto 92%',
+          backgroundImage: "url('/images/peta-indo.png')",
+          backgroundSize: 'auto 100%',
         }}
         aria-hidden="true"
       />

@@ -59,10 +59,10 @@ export default function ResultProject({ projects }: ResultProjectProps) {
   return (
     <section className="relative overflow-hidden bg-[#032972] px-5 pb-20 pt-16 text-white sm:px-8 lg:px-12 lg:pb-28 lg:pt-24">
       <div
-        className="pointer-events-none absolute inset-0 bg-center bg-no-repeat opacity-25 mix-blend-screen"
+        className="pointer-events-none absolute inset-0 bg-center bg-no-repeat opacity-90 mix-blend-screen"
         style={{
-          backgroundImage: "url('/images/portfolio-orbit-map.png')",
-          backgroundSize: 'cover',
+          backgroundImage: "url('/images/peta-indo.png')",
+          backgroundSize: 'auto 100%',
         }}
         aria-hidden="true"
       />
