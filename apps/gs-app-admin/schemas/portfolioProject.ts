@@ -23,6 +23,13 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'clientLogo',
+      title: 'Logo Client',
+      type: 'image',
+      options: { hotspot: true },
+      description: 'Logo client yang ditampilkan pada daftar portofolio.',
+    }),
+    defineField({
       name: 'description',
       title: 'Deskripsi Proyek',
       type: 'text',
@@ -50,6 +57,20 @@ export default defineType({
       title: 'Gambar Detail / 2D',
       type: 'array',
       of: [{ type: 'image', options: { hotspot: true } }],
+    }),
+    defineField({
+      name: 'documentationImages',
+      title: 'Dokumentasi Pekerjaan',
+      type: 'array',
+      of: [{ type: 'image', options: { hotspot: true } }],
+      description: 'Foto dokumentasi proses pekerjaan di lapangan.',
+    }),
+    defineField({
+      name: 'resultImages',
+      title: 'Hasil Digital Proyek',
+      type: 'array',
+      of: [{ type: 'image', options: { hotspot: true } }],
+      description: 'Gambar digital, drawing, model, atau output akhir proyek.',
     }),
     defineField({
       name: 'model3d',
